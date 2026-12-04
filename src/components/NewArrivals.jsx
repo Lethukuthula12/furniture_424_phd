@@ -3,10 +3,7 @@ import { Link } from 'react-router-dom';
 import ImageWithSkeleton from './ImageWithSkeleton';
 
 // Utility function to format price in ZAR with commas
-const formatPrice = (price) => {
-  const amount = price / 100; // Convert from cents to rands
-  return `R${amount.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-};
+import { formatPrice } from '../lib/money';
 
 const NewArrivals = ({ products = [], onAddToCart }) => {
 
@@ -62,7 +59,7 @@ const NewArrivals = ({ products = [], onAddToCart }) => {
                     <Link 
                       to={`/product/${product.id}`}
                       aria-label={`Quick view ${product.name}`}
-                      className="bg-white/90 hover:bg-white text-gray-700 hover:text-amber-600 p-2 rounded-full shadow-lg block"
+                      className="bg-white/90 hover:bg-white text-gray-700 hover:text-gold-700 p-2 rounded-full shadow-lg block"
                     >
                       <i className="fas fa-eye"></i>
                     </Link>
@@ -71,16 +68,16 @@ const NewArrivals = ({ products = [], onAddToCart }) => {
 
                 <div className="p-6">
                   <div className="mb-2">
-                    <span className="text-sm text-amber-600 font-medium">{product.category}</span>
+                    <span className="text-sm text-gold-700 font-medium">{product.category}</span>
                   </div>
                   <Link to={`/product/${product.slug || product.id}`}>
-                    <h3 className="text-xl font-semibold text-gray-800 mb-2 hover:text-amber-600 transition-colors">{product.name}</h3>
+                    <h3 className="text-xl font-semibold text-gray-800 mb-2 hover:text-gold-700 transition-colors">{product.name}</h3>
                   </Link>
                   
                   <div className="flex items-center mb-3">
-                    <div className="flex text-amber-400 mr-2">
+                    <div className="flex text-gold-500 mr-2">
                       {[...Array(5)].map((_, i) => (
-                        <i key={i} className={`fas fa-star ${i < Math.floor(product.rating) ? 'text-amber-400' : 'text-gray-300'}`}></i>
+                        <i key={i} className={`fas fa-star ${i < Math.floor(product.rating) ? 'text-gold-500' : 'text-gray-300'}`}></i>
                       ))}
                     </div>
                     <span className="text-sm text-gray-600">({product.rating})</span>
@@ -100,7 +97,7 @@ const NewArrivals = ({ products = [], onAddToCart }) => {
                       type="button"
                       aria-label={`Add ${product.name} to cart`}
                       onClick={() => handleAddToCart(product)}
-                      className="w-full bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors duration-300"
+                      className="w-full bg-gold-500 hover:bg-gold-600 text-ink px-4 py-2 rounded-lg font-semibold transition-colors duration-300"
                     >
                       Add to Cart
                     </button>
@@ -143,7 +140,7 @@ const NewArrivals = ({ products = [], onAddToCart }) => {
                     <Link 
                       to={`/product/${product.id}`}
                       aria-label={`Quick view ${product.name}`}
-                      className="bg-white/90 hover:bg-white text-gray-700 hover:text-amber-600 p-2 rounded-full shadow-lg block"
+                      className="bg-white/90 hover:bg-white text-gray-700 hover:text-gold-700 p-2 rounded-full shadow-lg block"
                     >
                       <i className="fas fa-eye"></i>
                     </Link>
@@ -152,16 +149,16 @@ const NewArrivals = ({ products = [], onAddToCart }) => {
 
                 <div className="p-6">
                   <div className="mb-2">
-                    <span className="text-sm text-amber-600 font-medium">{product.category}</span>
+                    <span className="text-sm text-gold-700 font-medium">{product.category}</span>
                   </div>
                   <Link to={`/product/${product.slug || product.id}`}>
-                    <h3 className="text-xl font-semibold text-gray-800 mb-2 hover:text-amber-600 transition-colors">{product.name}</h3>
+                    <h3 className="text-xl font-semibold text-gray-800 mb-2 hover:text-gold-700 transition-colors">{product.name}</h3>
                   </Link>
                   
                   <div className="flex items-center mb-3">
-                    <div className="flex text-amber-400 mr-2">
+                    <div className="flex text-gold-500 mr-2">
                       {[...Array(5)].map((_, i) => (
-                        <i key={i} className={`fas fa-star ${i < Math.floor(product.rating) ? 'text-amber-400' : 'text-gray-300'}`}></i>
+                        <i key={i} className={`fas fa-star ${i < Math.floor(product.rating) ? 'text-gold-500' : 'text-gray-300'}`}></i>
                       ))}
                     </div>
                     <span className="text-sm text-gray-600">({product.rating})</span>
@@ -181,7 +178,7 @@ const NewArrivals = ({ products = [], onAddToCart }) => {
                       type="button"
                       aria-label={`Add ${product.name} to cart`}
                       onClick={() => handleAddToCart(product)}
-                      className="w-full bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors duration-300"
+                      className="w-full bg-gold-500 hover:bg-gold-600 text-ink px-4 py-2 rounded-lg font-semibold transition-colors duration-300"
                     >
                       Add to Cart
                     </button>
@@ -193,7 +190,7 @@ const NewArrivals = ({ products = [], onAddToCart }) => {
         </div>
 
         <div className="text-center mt-12">
-          <Link to="/shop" className="inline-block bg-amber-600 hover:bg-amber-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-300">
+          <Link to="/shop" className="inline-block bg-gold-500 hover:bg-gold-600 text-ink px-8 py-3 rounded-lg font-semibold transition-colors duration-300">
             View All Products
           </Link>
         </div>

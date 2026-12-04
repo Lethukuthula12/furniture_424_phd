@@ -32,8 +32,8 @@ const Features = () => {
             {features.map((feature, index) => (
               <div key={index} className="text-center group">
                 <div className="mb-3 sm:mb-4">
-                  <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto bg-gradient-to-br from-amber-500 to-orange-500 rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
-                    <i className={`${feature.icon} text-lg sm:text-2xl text-white`}></i>
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto bg-ink ring-2 ring-gold-500 rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
+                    <i className={`${feature.icon} text-lg sm:text-2xl text-gold-500`}></i>
                   </div>
                 </div>
                 <h3 className="text-base sm:text-lg lg:text-xl font-bold text-gray-800 mb-1 sm:mb-2">

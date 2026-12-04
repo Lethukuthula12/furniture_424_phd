@@ -8,14 +8,14 @@ const About = () => (
         <div className="md:w-1/2 mb-8 md:mb-0 md:pr-8">
           <h2 className="text-3xl font-bold mb-6">Our Story</h2>
           <p className="text-gray-700 mb-4">
-            Founded in 2010, Luxury Living began with a simple mission: to bring beautifully crafted, 
+            Founded in 2010, Studio 424 began with a simple mission: to bring beautifully crafted, 
             high-quality furniture to homes across the country.
           </p>
           <p className="text-gray-700 mb-6">
             What started as a small workshop crafting custom pieces has grown into a premier furniture destination, 
             but our commitment to craftsmanship and customer satisfaction remains unchanged.
           </p>
-          <Link to="/about" aria-label="Learn more about Luxury Living" className="inline-block bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-md font-medium transition-colors">
+          <Link to="/about" aria-label="Learn more about Studio 424" className="inline-block bg-gold-500 hover:bg-gold-600 text-ink px-6 py-3 rounded-md font-medium transition-colors">
             Learn More
           </Link>
         </div>

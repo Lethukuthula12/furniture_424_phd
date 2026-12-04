@@ -20,7 +20,17 @@ To test from PowerShell:
 
 ```
 Invoke-RestMethod -UseBasicParsing http://localhost:4000/api/health
+Invoke-RestMethod -UseBasicParsing http://localhost:4000/api/v1/products?limit=3
 ```
+
+### API conventions
+- Versioned routes under `/api/v1` (`/products`, `/products/:id`, `/products/slug/:slug`, `/collections`, `/collections/:slug`).
+- `/api/health` (liveness) and `/api/ready` (checks the database) are not rate limited.
+- All input is validated with zod; errors are RFC 9457 `application/problem+json`.
+- Rate limit: `RATE_LIMIT_PER_MINUTE` per IP (default 120) on `/api/v1`.
+- Money is stored and returned as **integer cents** (R8,999.00 = `899900`). Format with `src/lib/money.js`.
+- Configuration is validated at startup (`backend/src/config.ts`); see `backend/.env.example`.
+- Never commit `backend/.env` or `*.db` files.
 
 # Luxury Living - Furniture E-Commerce Website
 

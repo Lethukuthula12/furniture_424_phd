@@ -55,7 +55,7 @@ const Testimonials = () => {
           {testimonials.map((testimonial, index) => (
             <div key={index} className="bg-white p-6 rounded-lg shadow-md">
               <div className="flex items-center mb-4">
-                <div className="flex text-amber-400 mr-2">
+                <div className="flex text-gold-500 mr-2">
                   {renderStars(testimonial.rating)}
                 </div>
                 <span className="text-gray-500">{testimonial.rating}/5</span>

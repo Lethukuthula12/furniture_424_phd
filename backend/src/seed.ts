@@ -46,11 +46,12 @@ async function importProductsFromFrontend() {
   }
 
   // Product catalog - ADD YOUR NEW PRODUCTS HERE
+  // All prices are in CENTS (R8,999.00 = 899900).
   const products: any[] = [
     {
       id: 1,
       name: 'Modern Velvet Sofa',
-      price: 8999,
+      price: 899900,
       image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
       description: 'Luxurious velvet sofa with modern design',
       reviews: 24,
@@ -63,15 +64,15 @@ async function importProductsFromFrontend() {
       sizes: ['2-Seater', '3-Seater', 'L-Shape'],
       collections: ['modern-minimalist', 'living-room'],
       sizePricing: {
-        '2-Seater': { price: 8999 },
-        '3-Seater': { price: 10999 },
-        'L-Shape': { price: 13999 }
+        '2-Seater': { price: 899900 },
+        '3-Seater': { price: 1099900 },
+        'L-Shape': { price: 1399900 }
       }
     },
     {
       id: 2,
       name: 'Oak Dining Table',
-      price: 12999,
+      price: 1299900,
       image: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80',
       description: 'Solid oak dining table for family gatherings',
       reviews: 18,
@@ -79,16 +80,16 @@ async function importProductsFromFrontend() {
       sizes: ['4-Seater', '6-Seater', '8-Seater'],
       collections: ['scandinavian-style', 'dining'],
       sizePricing: {
-        '4-Seater': { price: 12999 },
-        '6-Seater': { price: 15999 },
-        '8-Seater': { price: 19999 }
+        '4-Seater': { price: 1299900 },
+        '6-Seater': { price: 1599900 },
+        '8-Seater': { price: 1999900 }
       }
     },
     // ADD YOUR NEW PRODUCTS HERE - copy the format above
     {
       id: 200,
       name: 'Premium Leather Recliner',
-      price: 35999,
+      price: 3599900,
       image: 'https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
       description: 'Ultimate comfort luxury recliner with premium leather upholstery',
       reviews: 15,

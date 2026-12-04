@@ -1,6 +1,8 @@
 // Simple API client and mappers from backend data to existing frontend shape
 
-const API_BASE = ''; // via Vite proxy, '' + '/api/...'
+// Same-origin in dev (Vite proxies /api). In production set VITE_API_BASE to the API origin if it
+// is served from a different domain, e.g. https://api.studio424.co.za
+const API_BASE = (import.meta.env.VITE_API_BASE || '') + '/api/v1';
 
 export async function fetchJSON(path) {
   const res = await fetch(`${API_BASE}${path}`);
@@ -62,13 +64,13 @@ export async function getProducts(params = {}) {
   if (params.maxPrice) searchParams.set('maxPrice', String(params.maxPrice));
   if (params.limit) searchParams.set('limit', String(params.limit));
   
-  const url = `/api/products${searchParams.toString() ? '?' + searchParams.toString() : ''}`;
+  const url = `/products${searchParams.toString() ? '?' + searchParams.toString() : ''}`;
   const data = await fetchJSON(url);
   return Array.isArray(data) ? data.map(mapProduct) : [];
 }
 
 export async function getCollections() {
-  const data = await fetchJSON('/api/collections');
+  const data = await fetchJSON('/collections');
   return Array.isArray(data)
     ? data.map(c => ({
         id: c.id,
@@ -82,11 +84,11 @@ export async function getCollections() {
 }
 
 export async function getProductById(id) {
-  const data = await fetchJSON(`/api/products/${id}`);
+  const data = await fetchJSON(`/products/${id}`);
   return data ? mapProduct(data) : null;
 }
 
 export async function getProductBySlug(slug) {
-  const data = await fetchJSON(`/api/products/slug/${slug}`);
+  const data = await fetchJSON(`/products/slug/${slug}`);
   return data ? mapProduct(data) : null;
 }

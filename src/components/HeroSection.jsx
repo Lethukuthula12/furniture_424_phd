@@ -71,7 +71,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative h-[60vh] sm:h-[70vh] md:h-[80vh] lg:h-screen overflow-hidden bg-gray-900">
+    <section className="relative h-[60vh] sm:h-[70vh] md:h-[80vh] lg:h-screen overflow-hidden bg-ink">
       {/* Slides */}
       {slides.map((slide, index) => {
         const isActive = index === currentSlide;
@@ -102,7 +102,7 @@ const HeroSection = () => {
             <div className="relative z-20 h-full flex items-center justify-center px-4 sm:px-6">
               <div className="text-center max-w-4xl mx-auto">
                 <div className="space-y-4 sm:space-y-6">
-                  <span className="inline-block bg-amber-500/90 text-white px-4 sm:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium uppercase tracking-wider shadow-lg">
+                  <span className="inline-block bg-gold-500/90 text-ink px-4 sm:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium uppercase tracking-wider shadow-lg">
                     {slide.subtitle}
                   </span>
                   <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight drop-shadow-lg">
@@ -111,7 +111,7 @@ const HeroSection = () => {
                   <p className="text-base sm:text-lg md:text-xl text-gray-200 leading-relaxed max-w-lg sm:max-w-2xl mx-auto drop-shadow-md">
                     {slide.description}
                   </p>
-                  <div className="text-xl sm:text-2xl md:text-3xl font-bold text-amber-400 drop-shadow-md">
+                  <div className="text-xl sm:text-2xl md:text-3xl font-bold text-gold-500 drop-shadow-md">
                     {slide.price}
                   </div>
                 </div>
@@ -119,7 +119,7 @@ const HeroSection = () => {
                 <div className="pt-6 sm:pt-8">
                   <Link 
                     to={slide.cta === 'Shop Now' ? '/shop' : slide.cta === 'Explore' ? '/collections' : '/shop'}
-                    className="inline-block bg-amber-600 hover:bg-amber-700 text-white px-6 sm:px-10 py-3 sm:py-4 rounded-lg font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl"
+                    className="inline-block bg-gold-500 hover:bg-gold-600 text-ink px-6 sm:px-10 py-3 sm:py-4 rounded-lg font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl"
                   >
                     {slide.cta}
                   </Link>
@@ -134,14 +134,14 @@ const HeroSection = () => {
       <button 
         onClick={prevSlide}
         aria-label="Previous slide"
-        className="absolute left-2 sm:left-4 md:left-6 top-1/2 transform -translate-y-1/2 z-30 bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white p-2 sm:p-3 rounded-full transition-all duration-300 opacity-80 hover:opacity-100"
+        className="absolute left-2 sm:left-4 md:left-6 top-1/2 transform -translate-y-1/2 z-30 bg-white/15 hover:bg-white/25 backdrop-blur-xs text-white p-2 sm:p-3 rounded-full transition-all duration-300 opacity-80 hover:opacity-100"
       >
         <i className="fas fa-chevron-left text-sm sm:text-lg"></i>
       </button>
       <button 
         onClick={nextSlide}
         aria-label="Next slide"
-        className="absolute right-2 sm:right-4 md:right-6 top-1/2 transform -translate-y-1/2 z-30 bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white p-2 sm:p-3 rounded-full transition-all duration-300 opacity-80 hover:opacity-100"
+        className="absolute right-2 sm:right-4 md:right-6 top-1/2 transform -translate-y-1/2 z-30 bg-white/15 hover:bg-white/25 backdrop-blur-xs text-white p-2 sm:p-3 rounded-full transition-all duration-300 opacity-80 hover:opacity-100"
       >
         <i className="fas fa-chevron-right text-sm sm:text-lg"></i>
       </button>
@@ -156,7 +156,7 @@ const HeroSection = () => {
               aria-label={`Go to slide ${index + 1}`}
               className={`h-1 rounded-full transition-all duration-300 ${
                 index === currentSlide 
-                  ? 'bg-amber-500 w-8' 
+                  ? 'bg-gold-500 w-8' 
                   : 'bg-white/50 hover:bg-white/70 w-6'
               }`}
             ></button>

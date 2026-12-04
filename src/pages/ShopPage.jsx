@@ -3,10 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import ImageWithSkeleton from '../components/ImageWithSkeleton';
 
 // Utility function to format price in ZAR with commas
-const formatPrice = (price) => {
-  const amount = price / 100; // Convert from cents to rands
-  return `R${amount.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-};
+import { formatPrice } from '../lib/money';
 
 const ShopPage = ({ products, onAddToCart, loading = false, error = null }) => {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -51,11 +48,11 @@ const ShopPage = ({ products, onAddToCart, loading = false, error = null }) => {
     const hasHalfStar = (rating || 0) % 1 !== 0;
 
     for (let i = 0; i < fullStars; i++) {
-      stars.push(<i key={i} className="fas fa-star text-amber-400"></i>);
+      stars.push(<i key={i} className="fas fa-star text-gold-500"></i>);
     }
 
     if (hasHalfStar) {
-      stars.push(<i key="half" className="fas fa-star-half-alt text-amber-400"></i>);
+      stars.push(<i key="half" className="fas fa-star-half-alt text-gold-500"></i>);
     }
 
     const remainingStars = 5 - Math.ceil(rating || 0);
@@ -69,7 +66,7 @@ const ShopPage = ({ products, onAddToCart, loading = false, error = null }) => {
   return (
     <div className="min-h-screen bg-gray-50 pt-8">
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-amber-600 to-orange-600 text-white py-16">
+      <div className="bg-ink border-b-4 border-gold-500 text-white py-16">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Shop Our Collection</h1>
           <p className="text-xl opacity-90 max-w-2xl mx-auto">
@@ -80,7 +77,7 @@ const ShopPage = ({ products, onAddToCart, loading = false, error = null }) => {
 
       <div className="container mx-auto px-4 py-8">
         {error && (
-          <div className="mb-6 p-4 rounded border border-red-200 bg-red-50 text-red-700">
+          <div className="mb-6 p-4 rounded-sm border border-red-200 bg-red-50 text-red-700">
             {String(error)}
           </div>
         )}
@@ -94,7 +91,7 @@ const ShopPage = ({ products, onAddToCart, loading = false, error = null }) => {
                 placeholder="Search products..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent"
               />
               <i className="fas fa-search absolute right-3 top-3 text-gray-400"></i>
             </div>
@@ -104,7 +101,7 @@ const ShopPage = ({ products, onAddToCart, loading = false, error = null }) => {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent"
               >
                 <option value="name">Sort by Name</option>
                 <option value="price_low">Price: Low to High</option>
@@ -122,8 +119,8 @@ const ShopPage = ({ products, onAddToCart, loading = false, error = null }) => {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                   selectedCategory === category
-                    ? 'bg-amber-600 text-white'
-                    : 'bg-white text-gray-700 hover:bg-amber-50 border border-gray-200'
+                    ? 'bg-gold-500 text-ink'
+                    : 'bg-white text-gray-700 hover:bg-gold-50 border border-gray-200'
                 }`}
               >
                 {category}
@@ -139,9 +136,9 @@ const ShopPage = ({ products, onAddToCart, loading = false, error = null }) => {
                 <div key={idx} className="bg-white rounded-lg shadow-md overflow-hidden">
                   <div className="w-full h-64 bg-gray-200 animate-pulse" />
                   <div className="p-4 space-y-2">
-                    <div className="h-5 bg-gray-200 rounded w-3/4 animate-pulse" />
-                    <div className="h-5 bg-gray-200 rounded w-1/2 animate-pulse" />
-                    <div className="h-10 bg-gray-200 rounded w-full animate-pulse mt-4" />
+                    <div className="h-5 bg-gray-200 rounded-sm w-3/4 animate-pulse" />
+                    <div className="h-5 bg-gray-200 rounded-sm w-1/2 animate-pulse" />
+                    <div className="h-10 bg-gray-200 rounded-sm w-full animate-pulse mt-4" />
                   </div>
                 </div>
               ))
@@ -159,7 +156,7 @@ const ShopPage = ({ products, onAddToCart, loading = false, error = null }) => {
                 <Link 
                   to={`/product/${product.slug || product.id}`}
                   aria-label={`Quick view ${product.name}`}
-                  className="absolute top-4 right-4 bg-white/90 hover:bg-white text-gray-700 hover:text-amber-600 p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300"
+                  className="absolute top-4 right-4 bg-white/90 hover:bg-white text-gray-700 hover:text-gold-700 p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300"
                 >
                   <i className="fas fa-eye"></i>
                 </Link>
@@ -167,7 +164,7 @@ const ShopPage = ({ products, onAddToCart, loading = false, error = null }) => {
               
               <div className="p-4">
                  <Link to={`/product/${product.slug || product.id}`}>
-                  <h3 className="font-semibold text-lg mb-2 text-gray-800 hover:text-amber-600 transition-colors">{product.name}</h3>
+                  <h3 className="font-semibold text-lg mb-2 text-gray-800 hover:text-gold-700 transition-colors">{product.name}</h3>
                 </Link>
                 
                 {product.rating && (
@@ -189,7 +186,7 @@ const ShopPage = ({ products, onAddToCart, loading = false, error = null }) => {
 
                 <button 
                   onClick={() => onAddToCart(product)}
-                  className="w-full bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors duration-300"
+                  className="w-full bg-gold-500 hover:bg-gold-600 text-ink px-4 py-2 rounded-lg font-semibold transition-colors duration-300"
                 >
                   Add to Cart
                 </button>

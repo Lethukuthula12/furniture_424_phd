@@ -16,7 +16,7 @@ const CollectionPage = ({ products = [], onAddToCart }) => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero */}
-      <div className="bg-gradient-to-r from-amber-600 to-orange-600 text-white py-16">
+      <div className="bg-ink border-b-4 border-gold-500 text-white py-16">
         <div className="container mx-auto px-4">
           <nav className="text-sm opacity-90 mb-3">
             <Link to="/" className="hover:underline">Home</Link>
@@ -35,7 +35,7 @@ const CollectionPage = ({ products = [], onAddToCart }) => {
           <div className="text-center py-16">
             <h2 className="text-2xl font-semibold mb-3">No products found in this collection.</h2>
             <p className="text-gray-600 mb-6">Try browsing our full catalog.</p>
-            <Link to="/shop" className="inline-block bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-lg font-semibold">Go to Shop</Link>
+            <Link to="/shop" className="inline-block bg-gold-500 hover:bg-gold-600 text-ink px-6 py-3 rounded-lg font-semibold">Go to Shop</Link>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">

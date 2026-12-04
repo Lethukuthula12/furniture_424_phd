@@ -53,7 +53,7 @@ const Collections = () => {
                     <div>
                       <h3 className="text-white text-2xl font-bold mb-2">{collection.name}</h3>
                       <p className="text-gray-200 mb-4">{collection.description}</p>
-                      <span className="text-white border-b border-white pb-1 group-hover:text-amber-300 group-hover:border-amber-300 transition-colors">
+                      <span className="text-white border-b border-white pb-1 group-hover:text-gold-300 group-hover:border-gold-300 transition-colors">
                         Explore Collection
                       </span>
                     </div>

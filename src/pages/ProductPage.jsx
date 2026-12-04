@@ -3,10 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { getProductById, getProductBySlug } from '../lib/api';
 
 // Utility function to format price in ZAR with commas
-const formatPrice = (price) => {
-  const amount = price / 100; // Convert from cents to rands
-  return `R${amount.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-};
+import { formatPrice } from '../lib/money';
 
 const ProductPage = ({ products, onAddToCart }) => {
   const { slug } = useParams();
@@ -60,13 +57,13 @@ const ProductPage = ({ products, onAddToCart }) => {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="w-3/4 max-w-3xl">
-          <div className="h-8 bg-gray-200 animate-pulse rounded mb-6" />
+          <div className="h-8 bg-gray-200 animate-pulse rounded-sm mb-6" />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="aspect-square bg-gray-200 animate-pulse rounded" />
+            <div className="aspect-square bg-gray-200 animate-pulse rounded-sm" />
             <div className="space-y-4">
-              <div className="h-6 bg-gray-200 animate-pulse rounded w-2/3" />
-              <div className="h-6 bg-gray-200 animate-pulse rounded w-1/2" />
-              <div className="h-10 bg-gray-200 animate-pulse rounded w-full" />
+              <div className="h-6 bg-gray-200 animate-pulse rounded-sm w-2/3" />
+              <div className="h-6 bg-gray-200 animate-pulse rounded-sm w-1/2" />
+              <div className="h-10 bg-gray-200 animate-pulse rounded-sm w-full" />
             </div>
           </div>
         </div>
@@ -79,7 +76,7 @@ const ProductPage = ({ products, onAddToCart }) => {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-800 mb-4">Product Not Found</h1>
-          <Link to="/shop" className="text-amber-600 hover:text-amber-700">
+          <Link to="/shop" className="text-gold-700 hover:text-gold-800">
             Back to Shop
           </Link>
         </div>
@@ -105,9 +102,9 @@ const ProductPage = ({ products, onAddToCart }) => {
 
     for (let i = 0; i < 5; i++) {
       if (i < fullStars) {
-        stars.push(<i key={i} className="fas fa-star text-yellow-400"></i>);
+        stars.push(<i key={i} className="fas fa-star text-gold-500"></i>);
       } else if (i === fullStars && hasHalfStar) {
-        stars.push(<i key={i} className="fas fa-star-half-alt text-yellow-400"></i>);
+        stars.push(<i key={i} className="fas fa-star-half-alt text-gold-500"></i>);
       } else {
         stars.push(<i key={i} className="far fa-star text-gray-300"></i>);
       }
@@ -142,9 +139,9 @@ const ProductPage = ({ products, onAddToCart }) => {
         {/* Breadcrumb */}
         <nav className="mb-8">
           <div className="flex items-center space-x-2 text-sm">
-            <Link to="/" className="text-gray-500 hover:text-amber-600">Home</Link>
+            <Link to="/" className="text-gray-500 hover:text-gold-700">Home</Link>
             <span className="text-gray-400">/</span>
-            <Link to="/shop" className="text-gray-500 hover:text-amber-600">Shop</Link>
+            <Link to="/shop" className="text-gray-500 hover:text-gold-700">Shop</Link>
             <span className="text-gray-400">/</span>
             <span className="text-gray-800">{product.name}</span>
           </div>
@@ -169,7 +166,7 @@ const ProductPage = ({ products, onAddToCart }) => {
                   key={index}
                   onClick={() => setSelectedImage(index)}
                   className={`w-20 h-20 bg-white rounded-lg overflow-hidden border-2 transition-colors ${
-                    selectedImage === index ? 'border-amber-500' : 'border-gray-200 hover:border-gray-300'
+                    selectedImage === index ? 'border-gold-500' : 'border-gray-200 hover:border-gray-300'
                   }`}
                 >
                   <img
@@ -196,7 +193,7 @@ const ProductPage = ({ products, onAddToCart }) => {
               </div>
 
               {/* Price */}
-              <div className="text-3xl font-bold text-amber-600 mb-2">
+              <div className="text-3xl font-bold text-gold-700 mb-2">
                 {formatPrice(computedPrice)}
               </div>
               {computedOriginalPrice && (
@@ -256,7 +253,7 @@ const ProductPage = ({ products, onAddToCart }) => {
                       }}
                       className={`flex items-center space-x-3 px-4 py-2 rounded-lg border-2 transition-all duration-200 ${
                         selectedColor?.name === color.name
-                          ? 'border-amber-500 bg-amber-50 text-amber-700'
+                          ? 'border-gold-500 bg-gold-50 text-gold-800'
                           : 'border-gray-200 hover:border-gray-300 text-gray-700'
                       }`}
                     >
@@ -282,7 +279,7 @@ const ProductPage = ({ products, onAddToCart }) => {
                       onClick={() => setSelectedSize(size)}
                       className={`px-4 py-2 rounded-lg border-2 font-medium transition-all duration-200 ${
                         selectedSize === size
-                          ? 'border-amber-500 bg-amber-50 text-amber-700'
+                          ? 'border-gold-500 bg-gold-50 text-gold-800'
                           : 'border-gray-200 hover:border-gray-300 text-gray-700'
                       }`}
                     >
@@ -317,7 +314,7 @@ const ProductPage = ({ products, onAddToCart }) => {
               <div className="flex space-x-4">
                 <button
                   onClick={handleAddToCart}
-                  className="flex-1 bg-amber-600 hover:bg-amber-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-300 transform hover:scale-105 shadow-lg"
+                  className="flex-1 bg-gold-500 hover:bg-gold-600 text-ink px-8 py-3 rounded-lg font-semibold transition-colors duration-300 transform hover:scale-105 shadow-lg"
                 >
                   <i className="fas fa-shopping-cart mr-2"></i>
                   Add to Cart
@@ -331,15 +328,15 @@ const ProductPage = ({ products, onAddToCart }) => {
             {/* Additional Info */}
             <div className="border-t pt-6 space-y-3 text-sm text-gray-600">
               <div className="flex items-center">
-                <i className="fas fa-truck mr-3 text-amber-600"></i>
+                <i className="fas fa-truck mr-3 text-gold-700"></i>
                 Free delivery on orders over R2,000
               </div>
               <div className="flex items-center">
-                <i className="fas fa-undo mr-3 text-amber-600"></i>
+                <i className="fas fa-undo mr-3 text-gold-700"></i>
                 30-day return policy
               </div>
               <div className="flex items-center">
-                <i className="fas fa-shield-alt mr-3 text-amber-600"></i>
+                <i className="fas fa-shield-alt mr-3 text-gold-700"></i>
                 2-year warranty included
               </div>
             </div>
@@ -368,7 +365,7 @@ const ProductPage = ({ products, onAddToCart }) => {
                   </div>
                   <div className="p-4">
                     <h3 className="font-semibold text-gray-800 mb-2">{relatedProduct.name}</h3>
-                    <p className="text-amber-600 font-bold">{formatPrice(relatedProduct.price)}</p>
+                    <p className="text-gold-700 font-bold">{formatPrice(relatedProduct.price)}</p>
                   </div>
                 </Link>
               ))}

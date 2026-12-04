@@ -29,7 +29,7 @@ const CollectionsPage = ({ products = [] }) => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-amber-600 to-orange-600 text-white py-16">
+      <div className="bg-ink border-b-4 border-gold-500 text-white py-16">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Collections</h1>
           <p className="text-xl opacity-90 max-w-2xl mx-auto">
@@ -41,7 +41,7 @@ const CollectionsPage = ({ products = [] }) => {
       {/* Collections Grid */}
       <div className="container mx-auto px-4 py-16">
         {error && (
-          <div className="mb-6 p-4 rounded border border-red-200 bg-red-50 text-red-700">{String(error)}</div>
+          <div className="mb-6 p-4 rounded-sm border border-red-200 bg-red-50 text-red-700">{String(error)}</div>
         )}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {loading && collections.length === 0
@@ -49,9 +49,9 @@ const CollectionsPage = ({ products = [] }) => {
                 <div key={i} className="bg-white rounded-lg shadow-lg overflow-hidden">
                   <div className="w-full h-64 bg-gray-200 animate-pulse" />
                   <div className="p-6 space-y-3">
-                    <div className="h-6 bg-gray-200 rounded w-2/3 animate-pulse" />
-                    <div className="h-4 bg-gray-200 rounded w-full animate-pulse" />
-                    <div className="h-10 bg-gray-200 rounded w-full animate-pulse" />
+                    <div className="h-6 bg-gray-200 rounded-sm w-2/3 animate-pulse" />
+                    <div className="h-4 bg-gray-200 rounded-sm w-full animate-pulse" />
+                    <div className="h-10 bg-gray-200 rounded-sm w-full animate-pulse" />
                   </div>
                 </div>
               ))
@@ -64,7 +64,7 @@ const CollectionsPage = ({ products = [] }) => {
                       className="w-full h-64 object-cover hover:scale-110 transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <Link to={`/collections/${collection.slug}`} className="bg-white text-gray-800 px-6 py-2 rounded-lg font-semibold hover:bg-amber-100 transition-colors">
+                      <Link to={`/collections/${collection.slug}`} className="bg-white text-gray-800 px-6 py-2 rounded-lg font-semibold hover:bg-gold-100 transition-colors">
                         View Collection
                       </Link>
                     </div>
@@ -78,7 +78,7 @@ const CollectionsPage = ({ products = [] }) => {
                       <span><i className="fas fa-cube mr-1"></i>{collection.count ?? 0} Products</span>
                     </div>
 
-                    <Link to={`/collections/${collection.slug}`} className="block w-full bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors duration-300 text-center">
+                    <Link to={`/collections/${collection.slug}`} className="block w-full bg-gold-500 hover:bg-gold-600 text-ink px-4 py-2 rounded-lg font-semibold transition-colors duration-300 text-center">
                       Explore Collection
                     </Link>
                   </div>

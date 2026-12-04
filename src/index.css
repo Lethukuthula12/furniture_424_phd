@@ -1,50 +1,110 @@
-/* Basic reset and custom styles */
-* {
-  box-sizing: border-box;
+@import "tailwindcss";
+
+/* Studio 424 brand tokens — gold #D6AD0A, ink black, white (from the logo).
+   Generates utilities such as bg-gold-500, text-gold-700, bg-ink, font-display. */
+@theme {
+  --color-ink: #0a0a0a;
+  --color-gold-50: #fdf8e6;
+  --color-gold-100: #faefc2;
+  --color-gold-200: #f3de85;
+  --color-gold-300: #ebcb47;
+  --color-gold-400: #e2bb22;
+  --color-gold-500: #d6ad0a; /* brand gold — fills, icons, accents */
+  --color-gold-600: #b8940a; /* hover on gold fills */
+  --color-gold-700: #8f7308; /* gold text on white (WCAG AA) */
+  --color-gold-800: #6b5606;
+  --color-gold-900: #4a3b04;
+  --color-primary: #0a0a0a;
+  --color-secondary: #b8940a;
+  --color-accent: #d6ad0a;
+
+  --font-sans: 'Inter', 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+  --font-display: 'Roboto Slab', Georgia, serif;
 }
 
-body {
-  margin: 0;
-  font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+/* Keep Tailwind v3 defaults the UI was designed against (v4 changed these). */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
 }
 
-#root {
-  width: 100%;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
+/* Site base styles. Must live in a layer: in Tailwind v4, un-layered CSS would beat utilities. */
+@layer base {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    --s424-gold: var(--color-gold-500);
+    --s424-gold-hover: var(--color-gold-600);
+    --s424-gold-text: var(--color-gold-700);
+    --s424-ink: var(--color-ink);
   }
-  a:hover {
-    color: #747bff;
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
   }
+
+  #root {
+    width: 100%;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    font-size: 3.2em;
+    line-height: 1.1;
+  }
+
+  ::selection {
+    background: var(--s424-gold);
+    color: var(--s424-ink);
+  }
+
   button {
-    background-color: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    padding: 0.6em 1.2em;
+    font-size: 1em;
+    font-weight: 500;
+    font-family: inherit;
+    background-color: #1a1a1a;
+    transition: border-color 0.25s;
+  }
+  button:hover {
+    border-color: var(--s424-gold);
+  }
+  button:focus,
+  button:focus-visible {
+    outline: 2px solid var(--s424-gold);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      color: #213547;
+      background-color: #ffffff;
+    }
+    a:hover {
+      color: var(--s424-gold-text);
+    }
+    button {
+      background-color: #f9f9f9;
+    }
   }
 }

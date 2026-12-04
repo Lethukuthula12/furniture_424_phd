@@ -49,7 +49,7 @@ const ContactPage = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-amber-600 to-orange-600 text-white py-16">
+      <div className="bg-ink border-b-4 border-gold-500 text-white py-16">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Get In Touch</h1>
           <p className="text-xl opacity-90 max-w-2xl mx-auto">
@@ -64,8 +64,8 @@ const ContactPage = () => {
           {contactInfo.map((contact, index) => (
             <div key={index} className="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-xl transition-shadow duration-300">
               <div className="mb-4">
-                <div className="w-16 h-16 mx-auto bg-gradient-to-br from-amber-500 to-orange-500 rounded-full flex items-center justify-center shadow-lg">
-                  <i className={`${contact.icon} text-2xl text-white`}></i>
+                <div className="w-16 h-16 mx-auto bg-ink ring-2 ring-gold-500 rounded-full flex items-center justify-center shadow-lg">
+                  <i className={`${contact.icon} text-2xl text-gold-500`}></i>
                 </div>
               </div>
               <h3 className="text-xl font-bold text-gray-800 mb-4">{contact.title}</h3>
@@ -80,13 +80,13 @@ const ContactPage = () => {
           {/* Store Hours */}
           <div className="bg-white rounded-lg shadow-lg p-8">
             <h3 className="text-2xl font-bold text-gray-800 mb-6">
-              <i className="fas fa-clock mr-3 text-amber-600"></i>Store Hours
+              <i className="fas fa-clock mr-3 text-gold-700"></i>Store Hours
             </h3>
             <div className="space-y-4">
               {storeHours.map((schedule, index) => (
                 <div key={index} className="flex justify-between items-center py-2 border-b border-gray-100 last:border-b-0">
                   <span className="font-medium text-gray-700">{schedule.day}</span>
-                  <span className="text-amber-600 font-semibold">{schedule.hours}</span>
+                  <span className="text-gold-700 font-semibold">{schedule.hours}</span>
                 </div>
               ))}
             </div>
@@ -95,12 +95,12 @@ const ContactPage = () => {
           {/* FAQ Section */}
           <div className="bg-white rounded-lg shadow-lg p-8">
             <h3 className="text-2xl font-bold text-gray-800 mb-6">
-              <i className="fas fa-question-circle mr-3 text-amber-600"></i>Frequently Asked Questions
+              <i className="fas fa-question-circle mr-3 text-gold-700"></i>Frequently Asked Questions
             </h3>
             <div className="space-y-4">
               {faqs.map((faq, index) => (
                 <details key={index} className="border-b border-gray-100 last:border-b-0 pb-4">
-                  <summary className="font-semibold text-gray-700 cursor-pointer hover:text-amber-600 transition-colors">
+                  <summary className="font-semibold text-gray-700 cursor-pointer hover:text-gold-700 transition-colors">
                     {faq.question}
                   </summary>
                   <p className="text-gray-600 mt-2 leading-relaxed">{faq.answer}</p>
@@ -116,7 +116,7 @@ const ContactPage = () => {
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Find Our Showroom</h2>
-            <div className="w-24 h-1 bg-amber-600 mx-auto mb-6"></div>
+            <div className="w-24 h-1 bg-gold-500 mx-auto mb-6"></div>
           </div>
           
           <div className="bg-gray-300 h-96 rounded-lg shadow-lg flex items-center justify-center">

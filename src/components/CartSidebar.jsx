@@ -2,10 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
 // Utility function to format price in ZAR with commas
-const formatPrice = (price) => {
-  const amount = price / 100; // Convert from cents to rands
-  return `R${amount.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-};
+import { formatPrice } from '../lib/money';
 
 const CartSidebar = ({ isOpen, onClose, cart, onUpdateCart, onRemoveFromCart }) => {
   const containerRef = useRef(null);
@@ -104,10 +101,10 @@ const CartSidebar = ({ isOpen, onClose, cart, onUpdateCart, onRemoveFromCart }) 
               const itemKey = item.variantKey || item.id;
               return (
                 <div key={itemKey} className="flex border-b border-gray-200 pb-4">
-                  <div className="w-20 h-20 bg-gray-100 rounded overflow-hidden mr-4">
+                  <div className="w-20 h-20 bg-gray-100 rounded-sm overflow-hidden mr-4">
                     <img src={item.image} alt={item.name} loading="lazy" className="w-full h-full object-cover" />
                   </div>
-                  <div className="flex-grow">
+                  <div className="grow">
                     <h4 className="font-medium">{item.name}</h4>
                     {/* Display variants if available */}
                     {(item.selectedColor || item.selectedSize) && (
@@ -168,14 +165,14 @@ const CartSidebar = ({ isOpen, onClose, cart, onUpdateCart, onRemoveFromCart }) 
 
             <button
               onClick={handleCheckout}
-              className="w-full bg-amber-600 hover:bg-amber-700 text-white py-3 rounded-md font-medium mb-4 transition-colors"
+              className="w-full bg-gold-500 hover:bg-gold-600 text-ink py-3 rounded-md font-medium mb-4 transition-colors"
             >
               Checkout
             </button>
           </>
         )}
 
-        <Link to="/shop" onClick={onClose} className="block text-center text-amber-600 hover:text-amber-700 font-medium">
+        <Link to="/shop" onClick={onClose} className="block text-center text-gold-700 hover:text-gold-800 font-medium">
           Continue Shopping
         </Link>
       </div>

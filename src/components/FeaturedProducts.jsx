@@ -3,10 +3,7 @@ import { Link } from 'react-router-dom';
 import ImageWithSkeleton from './ImageWithSkeleton';
 
 // Utility function to format price in ZAR with commas
-const formatPrice = (price) => {
-  const amount = price / 100; // Convert from cents to rands
-  return `R${amount.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-};
+import { formatPrice } from '../lib/money';
 
 const FeaturedProducts = ({ products, onAddToCart }) => {
   const [wishlist, setWishlist] = useState(new Set());
@@ -65,7 +62,7 @@ const FeaturedProducts = ({ products, onAddToCart }) => {
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center mb-12">
           <h2 className="text-3xl font-bold">Featured Products</h2>
-          <Link to="/shop" className="text-amber-600 hover:text-amber-700 font-medium">View All</Link>
+          <Link to="/shop" className="text-gold-700 hover:text-gold-800 font-medium">View All</Link>
         </div>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -84,7 +81,7 @@ const FeaturedProducts = ({ products, onAddToCart }) => {
                   <Link 
                     to={`/product/${product.id}`}
                     aria-label={`Quick view ${product.name}`}
-                    className="bg-white/90 hover:bg-white text-gray-700 hover:text-amber-600 p-2 rounded-full shadow-lg transition-all duration-300"
+                    className="bg-white/90 hover:bg-white text-gray-700 hover:text-gold-700 p-2 rounded-full shadow-lg transition-all duration-300"
                   >
                     <i className="fas fa-eye"></i>
                   </Link>
@@ -101,10 +98,10 @@ const FeaturedProducts = ({ products, onAddToCart }) => {
               </div>
               <div className="p-4">
                 <Link to={`/product/${product.slug || product.id}`}>
-                  <h3 className="font-semibold text-lg mb-1 hover:text-amber-600 transition-colors">{product.name}</h3>
+                  <h3 className="font-semibold text-lg mb-1 hover:text-gold-700 transition-colors">{product.name}</h3>
                 </Link>
                 <div className="flex items-center mb-2">
-                  <div className="flex text-amber-400">
+                  <div className="flex text-gold-500">
                     {renderStars(product.rating)}
                   </div>
                   <span className="text-gray-500 text-sm ml-2">({product.reviews} reviews)</span>
@@ -115,7 +112,7 @@ const FeaturedProducts = ({ products, onAddToCart }) => {
                     type="button"
                     aria-label={`Add ${product.name} to cart`}
                     onClick={() => onAddToCart(product)}
-                    className="bg-amber-600 text-white px-3 py-1 rounded text-sm hover:bg-amber-700 transition-colors"
+                    className="bg-gold-500 text-ink px-3 py-1 rounded-sm text-sm hover:bg-gold-600 transition-colors"
                   >
                     Add to Cart
                   </button>

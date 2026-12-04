@@ -36,7 +36,7 @@ const Contact = () => {
             
             <div className="space-y-4">
               <div className="flex items-start">
-                <i className="fas fa-map-marker-alt text-amber-600 mt-1 mr-4"></i>
+                <i className="fas fa-map-marker-alt text-gold-700 mt-1 mr-4"></i>
                 <div>
                   <h4 className="font-semibold">Address</h4>
                   <p className="text-gray-700">123 Design Street, Furniture District, NY 10001</p>
@@ -44,7 +44,7 @@ const Contact = () => {
               </div>
               
               <div className="flex items-start">
-                <i className="fas fa-phone-alt text-amber-600 mt-1 mr-4"></i>
+                <i className="fas fa-phone-alt text-gold-700 mt-1 mr-4"></i>
                 <div>
                   <h4 className="font-semibold">Phone</h4>
                   <p className="text-gray-700">(555) 123-4567</p>
@@ -52,7 +52,7 @@ const Contact = () => {
               </div>
               
               <div className="flex items-start">
-                <i className="fas fa-envelope text-amber-600 mt-1 mr-4"></i>
+                <i className="fas fa-envelope text-gold-700 mt-1 mr-4"></i>
                 <div>
                   <h4 className="font-semibold">Email</h4>
                   <p className="text-gray-700">info@luxuryliving.com</p>
@@ -74,7 +74,7 @@ const Contact = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-hidden focus:ring-2 focus:ring-gold-500"
                   />
                 </div>
                 
@@ -87,7 +87,7 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-hidden focus:ring-2 focus:ring-gold-500"
                   />
                 </div>
                 
@@ -100,14 +100,14 @@ const Contact = () => {
                     value={formData.message}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-hidden focus:ring-2 focus:ring-gold-500"
                   />
                 </div>
                 
                 <button 
                   type="submit" 
                   aria-label="Send message"
-                  className="bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-md font-medium transition-colors"
+                  className="bg-gold-500 hover:bg-gold-600 text-ink px-6 py-3 rounded-md font-medium transition-colors"
                 >
                   Send Message
                 </button>

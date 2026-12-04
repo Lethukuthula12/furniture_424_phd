@@ -1,14 +1,16 @@
-version: '3.9'
+# Local development Postgres. Credentials come from backend/.env (see .env.example):
+#   docker compose --env-file .env up -d
 services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: furniture
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-studio424}
     ports:
-      - "5432:5432"
+      # Bind to localhost only — don't expose the database on the network.
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 volumes:
