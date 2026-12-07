@@ -18,7 +18,7 @@ export const business = {
   whatsapp: '27639588151',
 
   // Physical address, one line per entry. The law requires a physical address for the business.
-  addressLines: ['Shop 10, 10 Main Road', 'Mbazwana, 3974'],
+  addressLines: ['Shop 8, P466, 10 Main Road', 'Mbazwana, 3974'],
 
   hours: [
     { day: 'Monday – Friday', hours: '08:30 – 17:00' },
@@ -39,6 +39,8 @@ export const policies = {
   returns:
     'We offer a 30-day return policy for all items in original condition. ' +
     'Custom-made items are non-returnable unless defective.',
+  warrantyShort: '1-year warranty on all furniture',
+  warranty: 'Yes. All our furniture comes with a 1-year warranty. Keep your proof of purchase and contact us if anything goes wrong.',
   assemblyShort: 'Easy self-assembly: instructions in the box + video guide',
   assembly:
     'We don’t offer an assembly service, but every piece is designed for easy self-assembly. ' +

@@ -341,8 +341,8 @@ const ProductPage = ({ products, onAddToCart }) => {
                 {policies.assemblyShort}
               </div>
               <div className="flex items-center">
-                <i className="fas fa-shield-alt mr-3 text-gold-700"></i>
-                2-year warranty included
+                <i className="fas fa-shield-alt mr-3 text-gold-700" aria-hidden="true"></i>
+                {policies.warrantyShort}
               </div>
             </div>
           </div>

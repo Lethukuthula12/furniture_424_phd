@@ -41,6 +41,10 @@ const ContactPage = () => {
       answer: policies.assembly
     },
     {
+      question: 'Is there a warranty?',
+      answer: policies.warranty
+    },
+    {
       question: 'Can I customize furniture pieces?',
       answer: 'Absolutely! We offer customization options including fabric choices, colors, and dimensions. Contact us for a consultation.'
     }
