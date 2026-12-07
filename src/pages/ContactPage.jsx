@@ -1,8 +1,15 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Contact from '../components/Contact';
 import { business, contactLinks, policies } from '../lib/business';
 
 const ContactPage = () => {
+  // Footer links such as "Delivery & Returns" point to /contact#faq: jump to that section.
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+  }, [hash]);
+
   // Built from src/lib/business.js; cards without details are left out.
   const contactInfo = [
     business.addressLines.length > 0 && {
@@ -113,7 +120,7 @@ const ContactPage = () => {
           )}
 
           {/* FAQ Section */}
-          <div className="bg-white rounded-lg shadow-lg p-8">
+          <div id="faq" className="bg-white rounded-lg shadow-lg p-8 scroll-mt-24">
             <h3 className="text-2xl font-bold text-gray-800 mb-6">
               <i className="fas fa-question-circle mr-3 text-gold-700"></i>Frequently Asked Questions
             </h3>

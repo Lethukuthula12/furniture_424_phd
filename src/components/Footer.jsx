@@ -1,5 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { business } from '../lib/business';
+
+const socialLinks = [
+  { key: 'facebook', label: 'Facebook', icon: 'fab fa-facebook-f' },
+  { key: 'instagram', label: 'Instagram', icon: 'fab fa-instagram' },
+  { key: 'tiktok', label: 'TikTok', icon: 'fab fa-tiktok' },
+  { key: 'x', label: 'X', icon: 'fab fa-x-twitter' },
+];
 
 const Footer = () => (
   <footer className="bg-ink border-t-4 border-gold-500 text-white py-12">
@@ -30,32 +38,39 @@ const Footer = () => (
           <h4 className="font-semibold text-lg mb-4 text-gold-500">Company</h4>
           <ul className="space-y-2">
             <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors">About Us</Link></li>
-            <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Careers</a></li>
-            <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Blog</a></li>
-            <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Press</a></li>
-            <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Sustainability</a></li>
+            <li><Link to="/collections" className="text-gray-400 hover:text-white transition-colors">Collections</Link></li>
+            <li><Link to="/contact" className="text-gray-400 hover:text-white transition-colors">Visit Our Showroom</Link></li>
           </ul>
         </div>
-        
+
         <div>
           <h4 className="font-semibold text-lg mb-4 text-gold-500">Customer Service</h4>
           <ul className="space-y-2">
             <li><Link to="/contact" className="text-gray-400 hover:text-white transition-colors">Contact Us</Link></li>
-            <li><a href="#" className="text-gray-400 hover:text-white transition-colors">FAQs</a></li>
-            <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Shipping & Returns</a></li>
-            <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Warranty</a></li>
-            <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Financing</a></li>
+            <li><Link to="/contact#faq" className="text-gray-400 hover:text-white transition-colors">FAQs</Link></li>
+            <li><Link to="/contact#faq" className="text-gray-400 hover:text-white transition-colors">Delivery & Returns</Link></li>
+            <li><Link to="/contact#faq" className="text-gray-400 hover:text-white transition-colors">Warranty</Link></li>
           </ul>
         </div>
       </div>
-      
+
       <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
         <p className="text-gray-400 mb-4 md:mb-0">© {new Date().getFullYear()} Studio 424. All rights reserved.</p>
         <div className="flex space-x-6">
-          <a href="#" className="text-gray-400 hover:text-gold-500 transition-colors"><i className="fab fa-facebook-f"></i></a>
-          <a href="#" className="text-gray-400 hover:text-gold-500 transition-colors"><i className="fab fa-twitter"></i></a>
-          <a href="#" className="text-gray-400 hover:text-gold-500 transition-colors"><i className="fab fa-instagram"></i></a>
-          <a href="#" className="text-gray-400 hover:text-gold-500 transition-colors"><i className="fab fa-pinterest"></i></a>
+          {socialLinks.map(({ key, label, icon }) =>
+            business.social?.[key] ? (
+              <a
+                key={key}
+                href={business.social[key]}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Studio 424 on ${label}`}
+                className="text-gray-400 hover:text-gold-500 transition-colors text-lg"
+              >
+                <i className={icon} aria-hidden="true"></i>
+              </a>
+            ) : null
+          )}
         </div>
       </div>
     </div>
