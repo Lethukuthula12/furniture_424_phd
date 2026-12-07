@@ -1,120 +1,59 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { business, contactLinks, hasContactDetails } from '../lib/business';
 
+// "Talk to us" section: direct WhatsApp / email / phone links instead of a contact form,
+// so no third-party form service is needed and no messages are stored by the website.
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Handle contact form submission
-    console.log('Contact form submission:', formData);
-    alert('Thank you for your message! We will get back to you soon.');
-    setFormData({ name: '', email: '', message: '' });
-  };
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
+  const actions = [
+    contactLinks.whatsapp && {
+      href: contactLinks.whatsapp,
+      icon: 'fab fa-whatsapp',
+      label: 'Chat on WhatsApp',
+      detail: 'Usually the quickest way to reach us',
+      external: true,
+    },
+    contactLinks.email && {
+      href: contactLinks.email,
+      icon: 'fas fa-envelope',
+      label: 'Email us',
+      detail: business.email,
+    },
+    contactLinks.phone && {
+      href: contactLinks.phone,
+      icon: 'fas fa-phone-alt',
+      label: 'Call us',
+      detail: business.phoneDisplay,
+    },
+  ].filter(Boolean);
 
   return (
     <section id="contact" className="py-16 bg-white">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-12">Contact Us</h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div>
-            <h3 className="text-xl font-semibold mb-4">Get in Touch</h3>
-            <p className="text-gray-700 mb-6">
-              Have questions about our products or need assistance with your order? Our team is here to help.
-            </p>
-            
-            <div className="space-y-4">
-              <div className="flex items-start">
-                <i className="fas fa-map-marker-alt text-gold-700 mt-1 mr-4"></i>
-                <div>
-                  <h4 className="font-semibold">Address</h4>
-                  <p className="text-gray-700">123 Design Street, Furniture District, NY 10001</p>
-                </div>
-              </div>
-              
-              <div className="flex items-start">
-                <i className="fas fa-phone-alt text-gold-700 mt-1 mr-4"></i>
-                <div>
-                  <h4 className="font-semibold">Phone</h4>
-                  <p className="text-gray-700">(555) 123-4567</p>
-                </div>
-              </div>
-              
-              <div className="flex items-start">
-                <i className="fas fa-envelope text-gold-700 mt-1 mr-4"></i>
-                <div>
-                  <h4 className="font-semibold">Email</h4>
-                  <p className="text-gray-700">info@luxuryliving.com</p>
-                </div>
-              </div>
-            </div>
+        <h2 className="text-3xl font-bold text-center mb-4">Talk to Us</h2>
+        <p className="text-gray-700 text-center max-w-2xl mx-auto mb-10">
+          Questions about a piece, delivery or an order? Get in touch and our team will help.
+        </p>
+
+        {hasContactDetails ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            {actions.map((a) => (
+              <a
+                key={a.label}
+                href={a.href}
+                {...(a.external && { target: '_blank', rel: 'noopener noreferrer' })}
+                className="flex items-center gap-4 p-6 border border-gray-200 rounded-lg hover:border-gold-500 hover:shadow-md transition"
+              >
+                <i className={`${a.icon} text-2xl text-gold-700`} aria-hidden="true"></i>
+                <span>
+                  <span className="block font-semibold text-gray-900">{a.label}</span>
+                  <span className="block text-sm text-gray-600">{a.detail}</span>
+                </span>
+              </a>
+            ))}
           </div>
-          
-          <div>
-            <h3 className="text-xl font-semibold mb-4">Send Us a Message</h3>
-            <form onSubmit={handleSubmit}>
-              <div className="grid grid-cols-1 gap-6">
-                <div>
-                  <label htmlFor="name" className="block text-gray-700 mb-2">Name</label>
-                  <input 
-                    type="text" 
-                    id="name" 
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-hidden focus:ring-2 focus:ring-gold-500"
-                  />
-                </div>
-                
-                <div>
-                  <label htmlFor="email" className="block text-gray-700 mb-2">Email</label>
-                  <input 
-                    type="email" 
-                    id="email" 
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-hidden focus:ring-2 focus:ring-gold-500"
-                  />
-                </div>
-                
-                <div>
-                  <label htmlFor="message" className="block text-gray-700 mb-2">Message</label>
-                  <textarea 
-                    id="message" 
-                    name="message"
-                    rows="4"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-hidden focus:ring-2 focus:ring-gold-500"
-                  />
-                </div>
-                
-                <button 
-                  type="submit" 
-                  aria-label="Send message"
-                  className="bg-gold-500 hover:bg-gold-600 text-ink px-6 py-3 rounded-md font-medium transition-colors"
-                >
-                  Send Message
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+        ) : (
+          <p className="text-center text-gray-500">Contact details coming soon.</p>
+        )}
       </div>
     </section>
   );

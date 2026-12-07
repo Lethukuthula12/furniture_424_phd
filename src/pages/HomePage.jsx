@@ -6,7 +6,6 @@ import FeaturedProducts from '../components/FeaturedProducts';
 import NewArrivals from '../components/NewArrivals';
 import Collections from '../components/Collections';
 import Testimonials from '../components/Testimonials';
-import Newsletter from '../components/Newsletter';
 import About from '../components/About';
 
 const HomePage = ({ products, onAddToCart }) => {
@@ -16,8 +15,7 @@ const HomePage = ({ products, onAddToCart }) => {
       <Features />
       <FeaturedCategories />
       <FeaturedProducts products={products} onAddToCart={onAddToCart} />
-      <Newsletter />
-  <NewArrivals products={products} onAddToCart={onAddToCart} />
+      <NewArrivals products={products} onAddToCart={onAddToCart} />
       <Collections />
       <Testimonials />
       <About />

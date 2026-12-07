@@ -1,31 +1,31 @@
 import React from 'react';
 import Contact from '../components/Contact';
+import { business, contactLinks } from '../lib/business';
 
 const ContactPage = () => {
+  // Built from src/lib/business.js; cards without details are left out.
   const contactInfo = [
-    {
+    business.addressLines.length > 0 && {
       icon: 'fas fa-map-marker-alt',
       title: 'Visit Our Showroom',
-      info: ['123 Furniture Street', 'Cape Town, 8001', 'South Africa']
+      lines: business.addressLines.map((text) => ({ text })),
     },
-    {
+    (business.phoneDisplay || business.whatsapp) && {
       icon: 'fas fa-phone',
-      title: 'Call Us',
-      info: ['+27 21 123 4567', '+27 21 123 4568', 'Mon-Sat: 9AM-6PM']
+      title: 'Call or WhatsApp',
+      lines: [
+        business.phoneDisplay && { text: business.phoneDisplay, href: contactLinks.phone },
+        business.whatsapp && { text: 'Chat on WhatsApp', href: contactLinks.whatsapp, external: true },
+      ].filter(Boolean),
     },
-    {
+    business.email && {
       icon: 'fas fa-envelope',
       title: 'Email Us',
-      info: ['info@luxuryliving.co.za', 'sales@luxuryliving.co.za', 'support@luxuryliving.co.za']
-    }
-  ];
+      lines: [{ text: business.email, href: contactLinks.email }],
+    },
+  ].filter(Boolean);
 
-  const storeHours = [
-    { day: 'Monday - Friday', hours: '9:00 AM - 6:00 PM' },
-    { day: 'Saturday', hours: '9:00 AM - 5:00 PM' },
-    { day: 'Sunday', hours: '10:00 AM - 4:00 PM' },
-    { day: 'Public Holidays', hours: '10:00 AM - 3:00 PM' }
-  ];
+  const storeHours = business.hours;
 
   const faqs = [
     {
@@ -60,24 +60,39 @@ const ContactPage = () => {
 
       {/* Contact Information */}
       <div className="container mx-auto px-4 py-16">
+        {contactInfo.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-          {contactInfo.map((contact, index) => (
-            <div key={index} className="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-xl transition-shadow duration-300">
+          {contactInfo.map((contact) => (
+            <div key={contact.title} className="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-xl transition-shadow duration-300">
               <div className="mb-4">
                 <div className="w-16 h-16 mx-auto bg-ink ring-2 ring-gold-500 rounded-full flex items-center justify-center shadow-lg">
-                  <i className={`${contact.icon} text-2xl text-gold-500`}></i>
+                  <i className={`${contact.icon} text-2xl text-gold-500`} aria-hidden="true"></i>
                 </div>
               </div>
               <h3 className="text-xl font-bold text-gray-800 mb-4">{contact.title}</h3>
-              {contact.info.map((line, idx) => (
-                <p key={idx} className="text-gray-600 mb-1">{line}</p>
+              {contact.lines.map((line) => (
+                <p key={line.text} className="text-gray-600 mb-1">
+                  {line.href ? (
+                    <a
+                      href={line.href}
+                      className="text-gold-700 hover:text-gold-800 underline-offset-2 hover:underline"
+                      {...(line.external && { target: '_blank', rel: 'noopener noreferrer' })}
+                    >
+                      {line.text}
+                    </a>
+                  ) : (
+                    line.text
+                  )}
+                </p>
               ))}
             </div>
           ))}
         </div>
+        )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className={`grid grid-cols-1 gap-12 ${storeHours.length > 0 ? 'lg:grid-cols-2' : ''}`}>
           {/* Store Hours */}
+          {storeHours.length > 0 && (
           <div className="bg-white rounded-lg shadow-lg p-8">
             <h3 className="text-2xl font-bold text-gray-800 mb-6">
               <i className="fas fa-clock mr-3 text-gold-700"></i>Store Hours
@@ -91,6 +106,7 @@ const ContactPage = () => {
               ))}
             </div>
           </div>
+          )}
 
           {/* FAQ Section */}
           <div className="bg-white rounded-lg shadow-lg p-8">
@@ -111,25 +127,26 @@ const ContactPage = () => {
         </div>
       </div>
 
-      {/* Map Section */}
-      <div className="bg-white py-16">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
+      {/* Directions (only when an address is set) */}
+      {contactLinks.map && (
+        <div className="bg-white py-16">
+          <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Find Our Showroom</h2>
             <div className="w-24 h-1 bg-gold-500 mx-auto mb-6"></div>
-          </div>
-          
-          <div className="bg-gray-300 h-96 rounded-lg shadow-lg flex items-center justify-center">
-            <div className="text-center">
-              <i className="fas fa-map text-4xl text-gray-500 mb-4"></i>
-              <p className="text-gray-600">Interactive Map Coming Soon</p>
-              <p className="text-sm text-gray-500 mt-2">123 Furniture Street, Cape Town, 8001</p>
-            </div>
+            <p className="text-gray-600 mb-6">{business.addressLines.join(', ')}</p>
+            <a
+              href={contactLinks.map}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-600 text-ink px-6 py-3 rounded-md font-medium transition-colors"
+            >
+              <i className="fas fa-map-marked-alt" aria-hidden="true"></i> Get directions
+            </a>
           </div>
         </div>
-      </div>
+      )}
 
-      {/* Original Contact Component */}
+      {/* WhatsApp / email / phone links */}
       <Contact />
     </div>
   );

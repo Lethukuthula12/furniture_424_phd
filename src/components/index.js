@@ -8,7 +8,6 @@ export { default as FeaturedProducts } from './FeaturedProducts';
 export { default as Collections } from './Collections';
 export { default as Testimonials } from './Testimonials';
 export { default as About } from './About';
-export { default as Newsletter } from './Newsletter';
 export { default as Contact } from './Contact';
 export { default as CartSidebar } from './CartSidebar';
 export { default as Features } from './Features';
