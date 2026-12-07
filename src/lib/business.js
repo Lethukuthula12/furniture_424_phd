@@ -8,7 +8,7 @@
 export const business = {
   name: 'Studio 424',
 
-  email: '424durniture@gmail.com',
+  email: '424Furniture@gmail.com',
 
   // Phone as customers should see it, and in international format for the tap-to-call link.
   phoneDisplay: '063 958 8151',
