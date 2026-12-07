@@ -8,20 +8,23 @@
 export const business = {
   name: 'Studio 424',
 
-  email: null, // e.g. 'hello@studio424.co.za'
+  email: '424durniture@gmail.com',
 
   // Phone as customers should see it, and in international format for the tap-to-call link.
-  phoneDisplay: null, // e.g. '021 123 4567'
-  phoneInternational: null, // e.g. '+27211234567'
+  phoneDisplay: '063 958 8151',
+  phoneInternational: '+27639588151',
 
   // WhatsApp number in international format, digits only (no +, spaces or leading 0).
-  whatsapp: null, // e.g. '27821234567'
+  whatsapp: '27639588151',
 
-  // Physical address, one line per entry. Leave empty if there is no showroom to visit,
-  // but the law still requires a physical address for the business.
-  addressLines: [], // e.g. ['12 Example Street', 'Woodstock', 'Cape Town, 7925']
+  // Physical address, one line per entry. The law requires a physical address for the business.
+  addressLines: ['Shop 10, 10 Main Road', 'Mbazwana, 3974'],
 
-  hours: [], // e.g. [{ day: 'Monday – Friday', hours: '09:00 – 17:00' }]
+  hours: [
+    { day: 'Monday – Friday', hours: '08:30 – 17:00' },
+    { day: 'Saturday', hours: '08:30 – 13:00' },
+    { day: 'Sunday', hours: 'Closed' },
+  ],
 };
 
 export const contactLinks = {
