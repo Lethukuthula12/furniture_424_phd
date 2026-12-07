@@ -27,6 +27,25 @@ export const business = {
   ],
 };
 
+// Customer-facing terms, shown on the home page, product pages and the Contact page FAQ.
+// Keep these in line with Shopify's shipping rates and the Refund policy in Shopify Admin.
+export const policies = {
+  freeDeliveryThreshold: 'R5,000',
+  deliveryShort: 'Free delivery in Mbazwana & on orders over R5,000',
+  delivery:
+    'Yes. Delivery is free in and around Mbazwana, and free everywhere else on orders over R5,000. ' +
+    'For smaller orders outside the Mbazwana area, the delivery fee is shown at checkout.',
+  returnsShort: '30-day return policy',
+  returns:
+    'We offer a 30-day return policy for all items in original condition. ' +
+    'Custom-made items are non-returnable unless defective.',
+  assemblyShort: 'Easy self-assembly: instructions in the box + video guide',
+  assembly:
+    'We don’t offer an assembly service, but every piece is designed for easy self-assembly. ' +
+    'Step-by-step instructions are included in the box, and each product has an assembly video on ' +
+    'YouTube: search for the product code (SKU) printed on the package.',
+};
+
 export const contactLinks = {
   email: business.email ? `mailto:${business.email}` : null,
   phone: business.phoneInternational ? `tel:${business.phoneInternational}` : null,

@@ -4,6 +4,7 @@ import { getProductById, getProductBySlug } from '../lib/api';
 
 // Utility function to format price in ZAR with commas
 import { formatPrice } from '../lib/money';
+import { policies } from '../lib/business';
 
 const ProductPage = ({ products, onAddToCart }) => {
   const { slug } = useParams();
@@ -328,12 +329,16 @@ const ProductPage = ({ products, onAddToCart }) => {
             {/* Additional Info */}
             <div className="border-t pt-6 space-y-3 text-sm text-gray-600">
               <div className="flex items-center">
-                <i className="fas fa-truck mr-3 text-gold-700"></i>
-                Free delivery on orders over R2,000
+                <i className="fas fa-truck mr-3 text-gold-700" aria-hidden="true"></i>
+                {policies.deliveryShort}
               </div>
               <div className="flex items-center">
-                <i className="fas fa-undo mr-3 text-gold-700"></i>
-                30-day return policy
+                <i className="fas fa-undo mr-3 text-gold-700" aria-hidden="true"></i>
+                {policies.returnsShort}
+              </div>
+              <div className="flex items-center">
+                <i className="fas fa-tools mr-3 text-gold-700" aria-hidden="true"></i>
+                {policies.assemblyShort}
               </div>
               <div className="flex items-center">
                 <i className="fas fa-shield-alt mr-3 text-gold-700"></i>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { policies } from '../lib/business';
 
 const Features = () => {
   const features = [
@@ -9,8 +10,8 @@ const Features = () => {
     },
     {
       icon: 'fas fa-truck',
-      title: 'Free Shipping',
-      description: 'Free Shipping on Every Order!'
+      title: 'Free Delivery',
+      description: `In Mbazwana & on orders over ${policies.freeDeliveryThreshold}`
     },
     {
       icon: 'fas fa-shield-alt',

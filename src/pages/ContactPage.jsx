@@ -1,6 +1,6 @@
 import React from 'react';
 import Contact from '../components/Contact';
-import { business, contactLinks } from '../lib/business';
+import { business, contactLinks, policies } from '../lib/business';
 
 const ContactPage = () => {
   // Built from src/lib/business.js; cards without details are left out.
@@ -30,15 +30,15 @@ const ContactPage = () => {
   const faqs = [
     {
       question: 'Do you offer delivery services?',
-      answer: 'Yes, we offer free delivery within 50km of Cape Town. For areas beyond this range, delivery fees apply based on distance.'
+      answer: policies.delivery
     },
     {
       question: 'What is your return policy?',
-      answer: 'We offer a 30-day return policy for all items in original condition. Custom-made items are non-returnable unless defective.'
+      answer: policies.returns
     },
     {
       question: 'Do you provide assembly services?',
-      answer: 'Yes, we offer professional assembly services for all furniture purchases. This service is included free with deliveries over R5,000.'
+      answer: policies.assembly
     },
     {
       question: 'Can I customize furniture pieces?',
