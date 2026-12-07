@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import StarRating from '../components/StarRating';
+import { hasRating } from '../lib/rating';
 import { useParams, Link } from 'react-router-dom';
 import { getProductById, getProductBySlug } from '../lib/api';
 
@@ -76,7 +78,12 @@ const ProductPage = ({ products, onAddToCart }) => {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-800 mb-4">Product Not Found</h1>
+          <h1 className="text-2xl font-bold text-gray-800 mb-4">
+            {error ? 'We couldn’t load this product' : 'Product Not Found'}
+          </h1>
+          {error && (
+            <p className="text-gray-600 mb-4">Please check your internet connection and try again.</p>
+          )}
           <Link to="/shop" className="text-gold-700 hover:text-gold-800">
             Back to Shop
           </Link>
@@ -95,23 +102,6 @@ const ProductPage = ({ products, onAddToCart }) => {
   };
 
   const { price: computedPrice, originalPrice: computedOriginalPrice } = getSizePricing(selectedSize);
-
-  const renderStars = (rating) => {
-    const stars = [];
-    const fullStars = Math.floor(rating || 0);
-    const hasHalfStar = (rating || 0) % 1 !== 0;
-
-    for (let i = 0; i < 5; i++) {
-      if (i < fullStars) {
-        stars.push(<i key={i} className="fas fa-star text-gold-500"></i>);
-      } else if (i === fullStars && hasHalfStar) {
-        stars.push(<i key={i} className="fas fa-star-half-alt text-gold-500"></i>);
-      } else {
-        stars.push(<i key={i} className="far fa-star text-gray-300"></i>);
-      }
-    }
-    return stars;
-  };
 
   const handleAddToCart = () => {
     const productWithVariants = {
@@ -186,12 +176,12 @@ const ProductPage = ({ products, onAddToCart }) => {
               <h1 className="text-3xl font-bold text-gray-800 mb-2">{product.name}</h1>
               
               {/* Rating */}
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="flex space-x-1">
-                  {renderStars(product.rating)}
+              {hasRating(product) && (
+                <div className="flex items-center space-x-2 mb-4">
+                  <StarRating rating={product.rating} />
+                  <span className="text-gray-600">({product.reviews} reviews)</span>
                 </div>
-                <span className="text-gray-600">({product.reviews || 0} reviews)</span>
-              </div>
+              )}
 
               {/* Price */}
               <div className="text-3xl font-bold text-gold-700 mb-2">

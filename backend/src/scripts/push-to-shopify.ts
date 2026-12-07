@@ -7,8 +7,8 @@
  *
  * --no-media: trial stores refuse image uploads ("not supported on trial accounts"), so the image
  *   URLs are stored in metafields instead (product + variant `custom.image_url`) and no media is
- *   uploaded. Colour swatches (`custom.color_hex`) and ratings (`custom.rating`,
- *   `custom.review_count`) are always written as storefront-readable metafields.
+ *   uploaded. Colour swatches (`custom.color_hex`) are always written as storefront-readable
+ *   metafields. Ratings are never copied: the sample ratings in the old database were made up.
  *
  * - Products: one productSet per product. Sizes → option "Size", colours → option "Color".
  *   Prices are stored in cents → sent as rands. Skips handles that already exist (safe to re-run).
@@ -177,8 +177,6 @@ async function main() {
       files: noMedia ? [] : images.map((src) => ({ originalSource: src, alt: p.name, contentType: 'IMAGE' })),
       metafields: [
         ...mf('image_url', 'url', p.image),
-        ...mf('rating', 'number_decimal', p.rating),
-        ...mf('review_count', 'number_integer', p.reviews),
       ],
     };
 

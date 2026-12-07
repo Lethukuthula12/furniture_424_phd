@@ -4,7 +4,7 @@
 # connect-src: the Shopify Storefront API (must match VITE_SHOPIFY_STORE_DOMAIN).
 # Checkout happens on Shopify's own pages (a full-page redirect), so no payment origins are needed here.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.shopify.com https://images.unsplash.com https://plus.unsplash.com; font-src 'self'; connect-src 'self' https://snsmgv-gu.myshopify.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.shopify.com https://i.ytimg.com https://images.unsplash.com https://plus.unsplash.com; font-src 'self'; connect-src 'self' https://snsmgv-gu.myshopify.com; frame-src https://www.youtube-nocookie.com; media-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

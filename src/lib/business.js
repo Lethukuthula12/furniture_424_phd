@@ -25,6 +25,21 @@ export const business = {
     { day: 'Saturday', hours: '08:30 – 13:00' },
     { day: 'Sunday', hours: 'Closed' },
   ],
+
+  // Google Business Profile links. Leave as null until the profile is live.
+  // googleReviewsUrl: the page where people can read your Google reviews.
+  // googleWriteReviewUrl: the "Ask for reviews" link from your Google profile
+  //   (looks like https://g.page/r/XXXXXXXX/review).
+  googleReviewsUrl: null,
+  googleWriteReviewUrl: null,
+
+  // Social media pages, shown as icons in the footer. Set any to null to hide its icon.
+  social: {
+    facebook: 'https://www.facebook.com/p/Studio424-61570185746929/',
+    instagram: 'https://www.instagram.com/istudio424/',
+    tiktok: 'https://www.tiktok.com/@istudio424',
+    x: 'https://x.com/istudio424',
+  },
 };
 
 // Customer-facing terms, shown on the home page, product pages and the Contact page FAQ.

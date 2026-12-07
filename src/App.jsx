@@ -131,7 +131,7 @@ function App() {
           <Route path="/shop" element={<ShopPage products={products} onAddToCart={addToCart} loading={loadingProducts} error={productsError} />} />
           <Route path="/product/:slug" element={<ProductPage products={products} onAddToCart={addToCart} />} />
           <Route path="/collections/:slug" element={<CollectionPage products={products} onAddToCart={addToCart} />} />
-          <Route path="/collections" element={<CollectionsPage products={products} />} />
+          <Route path="/collections" element={<CollectionsPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
         </Routes>

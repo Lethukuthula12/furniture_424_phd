@@ -1,4 +1,6 @@
 import React from 'react';
+import StarRating from './StarRating';
+import { hasRating } from '../lib/rating';
 import { Link } from 'react-router-dom';
 import ImageWithSkeleton from './ImageWithSkeleton';
 
@@ -74,14 +76,12 @@ const NewArrivals = ({ products = [], onAddToCart }) => {
                     <h3 className="text-xl font-semibold text-gray-800 mb-2 hover:text-gold-700 transition-colors">{product.name}</h3>
                   </Link>
                   
-                  <div className="flex items-center mb-3">
-                    <div className="flex text-gold-500 mr-2">
-                      {[...Array(5)].map((_, i) => (
-                        <i key={i} className={`fas fa-star ${i < Math.floor(product.rating) ? 'text-gold-500' : 'text-gray-300'}`}></i>
-                      ))}
+                  {hasRating(product) && (
+                    <div className="flex items-center mb-3">
+                      <StarRating rating={product.rating} className="mr-2" />
+                      <span className="text-sm text-gray-600">({product.reviews} reviews)</span>
                     </div>
-                    <span className="text-sm text-gray-600">({product.rating})</span>
-                  </div>
+                  )}
 
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center space-x-2">
@@ -155,14 +155,12 @@ const NewArrivals = ({ products = [], onAddToCart }) => {
                     <h3 className="text-xl font-semibold text-gray-800 mb-2 hover:text-gold-700 transition-colors">{product.name}</h3>
                   </Link>
                   
-                  <div className="flex items-center mb-3">
-                    <div className="flex text-gold-500 mr-2">
-                      {[...Array(5)].map((_, i) => (
-                        <i key={i} className={`fas fa-star ${i < Math.floor(product.rating) ? 'text-gold-500' : 'text-gray-300'}`}></i>
-                      ))}
+                  {hasRating(product) && (
+                    <div className="flex items-center mb-3">
+                      <StarRating rating={product.rating} className="mr-2" />
+                      <span className="text-sm text-gray-600">({product.reviews} reviews)</span>
                     </div>
-                    <span className="text-sm text-gray-600">({product.rating})</span>
-                  </div>
+                  )}
 
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center space-x-2">

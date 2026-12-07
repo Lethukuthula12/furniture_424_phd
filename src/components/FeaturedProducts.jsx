@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import StarRating from './StarRating';
+import { hasRating } from '../lib/rating';
 import { Link } from 'react-router-dom';
 import ImageWithSkeleton from './ImageWithSkeleton';
 
@@ -16,14 +18,18 @@ const FeaturedProducts = ({ products, onAddToCart }) => {
         const arr = JSON.parse(raw);
         if (Array.isArray(arr)) setWishlist(new Set(arr));
       }
-    } catch {}
+    } catch {
+      // Saved wishlist unreadable: start with an empty one.
+    }
   }, []);
 
   // persist wishlist
   useEffect(() => {
     try {
       localStorage.setItem('wishlist', JSON.stringify(Array.from(wishlist)));
-    } catch {}
+    } catch {
+      // Storage full or blocked (e.g. private browsing): wishlist just isn't saved.
+    }
   }, [wishlist]);
 
   const toggleWishlist = (productId) => {
@@ -34,27 +40,6 @@ const FeaturedProducts = ({ products, onAddToCart }) => {
       newWishlist.add(productId);
     }
     setWishlist(newWishlist);
-  };
-
-  const renderStars = (rating) => {
-    const stars = [];
-    const fullStars = Math.floor(rating);
-    const hasHalfStar = rating % 1 !== 0;
-
-    for (let i = 0; i < fullStars; i++) {
-      stars.push(<i key={i} className="fas fa-star"></i>);
-    }
-
-    if (hasHalfStar) {
-      stars.push(<i key="half" className="fas fa-star-half-alt"></i>);
-    }
-
-    const remainingStars = 5 - Math.ceil(rating);
-    for (let i = 0; i < remainingStars; i++) {
-      stars.push(<i key={`empty-${i}`} className="far fa-star"></i>);
-    }
-
-    return stars;
   };
 
   return (
@@ -100,12 +85,12 @@ const FeaturedProducts = ({ products, onAddToCart }) => {
                 <Link to={`/product/${product.slug || product.id}`}>
                   <h3 className="font-semibold text-lg mb-1 hover:text-gold-700 transition-colors">{product.name}</h3>
                 </Link>
-                <div className="flex items-center mb-2">
-                  <div className="flex text-gold-500">
-                    {renderStars(product.rating)}
+                {hasRating(product) && (
+                  <div className="flex items-center mb-2">
+                    <StarRating rating={product.rating} />
+                    <span className="text-gray-500 text-sm ml-2">({product.reviews} reviews)</span>
                   </div>
-                  <span className="text-gray-500 text-sm ml-2">({product.reviews} reviews)</span>
-                </div>
+                )}
                 <div className="flex justify-between items-center">
                   <span className="font-bold text-lg">{formatPrice(product.price)}</span>
                   <button 

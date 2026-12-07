@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Collections from '../components/Collections';
 import { getCollections } from '../lib/api';
 
-const CollectionsPage = ({ products = [] }) => {
+const CollectionsPage = () => {
   const [collections, setCollections] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState(null);

@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import StarRating from '../components/StarRating';
+import { hasRating } from '../lib/rating';
 import { Link, useLocation } from 'react-router-dom';
 import ImageWithSkeleton from '../components/ImageWithSkeleton';
 
@@ -41,27 +43,6 @@ const ShopPage = ({ products, onAddToCart, loading = false, error = null }) => {
     if (sortBy === 'rating') return (b.rating || 0) - (a.rating || 0);
     return 0;
   });
-
-  const renderStars = (rating) => {
-    const stars = [];
-    const fullStars = Math.floor(rating || 0);
-    const hasHalfStar = (rating || 0) % 1 !== 0;
-
-    for (let i = 0; i < fullStars; i++) {
-      stars.push(<i key={i} className="fas fa-star text-gold-500"></i>);
-    }
-
-    if (hasHalfStar) {
-      stars.push(<i key="half" className="fas fa-star-half-alt text-gold-500"></i>);
-    }
-
-    const remainingStars = 5 - Math.ceil(rating || 0);
-    for (let i = 0; i < remainingStars; i++) {
-      stars.push(<i key={`empty-${i}`} className="far fa-star text-gray-300"></i>);
-    }
-
-    return stars;
-  };
 
   return (
     <div className="min-h-screen bg-gray-50 pt-8">
@@ -106,7 +87,7 @@ const ShopPage = ({ products, onAddToCart, loading = false, error = null }) => {
                 <option value="name">Sort by Name</option>
                 <option value="price_low">Price: Low to High</option>
                 <option value="price_high">Price: High to Low</option>
-                <option value="rating">Rating</option>
+                {products.some(hasRating) && <option value="rating">Rating</option>}
               </select>
             </div>
           </div>
@@ -167,14 +148,10 @@ const ShopPage = ({ products, onAddToCart, loading = false, error = null }) => {
                   <h3 className="font-semibold text-lg mb-2 text-gray-800 hover:text-gold-700 transition-colors">{product.name}</h3>
                 </Link>
                 
-                {product.rating && (
+                {hasRating(product) && (
                   <div className="flex items-center mb-2">
-                    <div className="flex mr-2">
-                      {renderStars(product.rating)}
-                    </div>
-                    {product.reviews && (
-                      <span className="text-sm text-gray-600">({product.reviews} reviews)</span>
-                    )}
+                    <StarRating rating={product.rating} className="mr-2" />
+                    <span className="text-sm text-gray-600">({product.reviews} reviews)</span>
                   </div>
                 )}
                 
