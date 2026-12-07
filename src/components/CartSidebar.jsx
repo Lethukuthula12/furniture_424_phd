@@ -1,20 +1,30 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 // Utility function to format price in ZAR with commas
 import { formatPrice } from '../lib/money';
+import { createCheckout } from '../lib/api';
 
 const CartSidebar = ({ isOpen, onClose, cart, onUpdateCart, onRemoveFromCart }) => {
   const containerRef = useRef(null);
   const openerRef = useRef(null);
+  const [checkingOut, setCheckingOut] = useState(false);
+  const [checkoutError, setCheckoutError] = useState(null);
   const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
 
-  const handleCheckout = () => {
-    if (cart.length === 0) {
-      alert('Your cart is empty!');
-      return;
+  // Hand the cart to Shopify's hosted checkout (payment, VAT, shipping are handled there).
+  const handleCheckout = async () => {
+    if (cart.length === 0 || checkingOut) return;
+    setCheckingOut(true);
+    setCheckoutError(null);
+    try {
+      const checkoutUrl = await createCheckout(cart);
+      window.location.assign(checkoutUrl);
+    } catch (e) {
+      console.error('Checkout failed:', e);
+      setCheckoutError('We couldn’t start checkout. Please try again in a moment.');
+      setCheckingOut(false);
     }
-    alert('Proceeding to checkout! In a real implementation, this would redirect to a checkout page.');
   };
 
   // Remember opener (focused element) when opening
@@ -163,11 +173,16 @@ const CartSidebar = ({ isOpen, onClose, cart, onUpdateCart, onRemoveFromCart }) 
               </div>
             </div>
 
+            {checkoutError && (
+              <p className="text-sm text-red-600 mb-3" role="alert">{checkoutError}</p>
+            )}
             <button
               onClick={handleCheckout}
-              className="w-full bg-gold-500 hover:bg-gold-600 text-ink py-3 rounded-md font-medium mb-4 transition-colors"
+              disabled={checkingOut}
+              aria-busy={checkingOut}
+              className="w-full bg-gold-500 hover:bg-gold-600 disabled:opacity-60 disabled:cursor-wait text-ink py-3 rounded-md font-medium mb-4 transition-colors"
             >
-              Checkout
+              {checkingOut ? 'Redirecting to secure checkout…' : 'Checkout'}
             </button>
           </>
         )}

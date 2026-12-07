@@ -16,9 +16,38 @@ import CollectionPage from './pages/CollectionPage';
 import './styles/global.css';
 import { getProducts } from './lib/api';
 
+const CART_STORAGE_KEY = 'studio424.cart.v1';
+
+function loadStoredCart() {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+// Items added from a product card have no size/colour chosen: default to the first of each so the
+// cart shows exactly which variant will be ordered (and matches the product page's variantKey).
+function withSelectedVariant(product) {
+  if (product.variantKey) return product;
+  const selectedSize = product.sizes?.[0];
+  const selectedColor = product.colors?.[0]?.name;
+  if (!selectedSize && !selectedColor) return product;
+  const price = (selectedSize && product.sizePricing?.[selectedSize]?.price) ?? product.price;
+  return {
+    ...product,
+    price,
+    selectedSize,
+    selectedColor,
+    variantKey: `${product.id}-${selectedColor || 'default'}-${selectedSize || 'default'}`,
+  };
+}
+
 function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(loadStoredCart);
   const [srMessage, setSrMessage] = useState('');
   const [products, setProducts] = useState([]);
   const [loadingProducts, setLoadingProducts] = useState(true);
@@ -44,7 +73,16 @@ function App() {
     };
   }, []);
 
-  const addToCart = (product) => {
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch {
+      // Storage unavailable (private mode, blocked): the cart still works for this visit.
+    }
+  }, [cart]);
+
+  const addToCart = (rawProduct) => {
+    const product = withSelectedVariant(rawProduct);
     // Use variantKey if available, otherwise fall back to product id
     const itemKey = product.variantKey || product.id;
     const existingItem = cart.find(item => (item.variantKey || item.id) === itemKey);

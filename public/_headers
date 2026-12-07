@@ -1,10 +1,10 @@
 # Security headers for the static frontend (Cloudflare Pages / Netlify format).
 # Copied into dist/ by Vite. If hosting elsewhere, configure the same headers there.
-# img-src allows Unsplash while placeholder photos are in use — remove once own photos are hosted.
-# connect-src: add the API origin (e.g. https://api.studio424.co.za) if it is on a different domain.
-# PayFast: form-action allows the hosted payment page (Phase 4).
+# img-src: Shopify's CDN for product photos; Unsplash only while placeholder photos are in use.
+# connect-src: the Shopify Storefront API (must match VITE_SHOPIFY_STORE_DOMAIN).
+# Checkout happens on Shopify's own pages (a full-page redirect), so no payment origins are needed here.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://images.unsplash.com https://plus.unsplash.com; font-src 'self'; connect-src 'self'; form-action 'self' https://www.payfast.co.za https://sandbox.payfast.co.za; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.shopify.com https://images.unsplash.com https://plus.unsplash.com; font-src 'self'; connect-src 'self' https://snsmgv-gu.myshopify.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
