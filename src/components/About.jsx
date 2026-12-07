@@ -8,15 +8,16 @@ const About = () => (
         <div className="md:w-1/2 mb-8 md:mb-0 md:pr-8">
           <h2 className="text-3xl font-bold mb-6">Our Story</h2>
           <p className="text-gray-700 mb-4">
-            Founded in 2010, Studio 424 began with a simple mission: to bring beautifully crafted, 
-            high-quality furniture to homes across the country.
+            Studio 424 was founded in 2024 by Lethukuthula Zikhali, a software engineer with a
+            lifelong fascination for the architecture of a home. His uncle, Sibusiso Gift
+            Mthombeni, runs operations alongside him.
           </p>
           <p className="text-gray-700 mb-6">
-            What started as a small workshop crafting custom pieces has grown into a premier furniture destination, 
-            but our commitment to craftsmanship and customer satisfaction remains unchanged.
+            Today it is a family business with one mission: furniture with the warmth of a
+            classic home, ready for the smart home of tomorrow.
           </p>
           <Link to="/about" aria-label="Learn more about Studio 424" className="inline-block bg-gold-500 hover:bg-gold-600 text-ink px-6 py-3 rounded-md font-medium transition-colors">
-            Learn More
+            Read Our Story
           </Link>
         </div>
         <div className="md:w-1/2">

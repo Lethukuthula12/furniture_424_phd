@@ -1,28 +1,18 @@
 import React from 'react';
-import About from '../components/About';
 
 const AboutPage = () => {
-  const teamMembers = [
+  const founders = [
     {
-      id: 1,
-      name: 'Sarah Johnson',
-      role: 'Founder & CEO',
-      image: 'https://images.unsplash.com/photo-1494790108755-2616b612b637?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-      bio: 'With over 15 years in furniture design, Sarah founded Studio 424 to bring premium, sustainable furniture to modern homes.'
+      name: 'Mr Lethukuthula Zikhali',
+      initials: 'LZ',
+      role: 'Founder',
+      bio: 'A former software engineer with a lifelong fascination for home architecture. He founded Studio 424 in 2024 to design furniture for the AI-ready homes of the future.'
     },
     {
-      id: 2,
-      name: 'Michael Chen',
-      role: 'Head of Design',
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-      bio: 'Michael leads our design team with a passion for minimalist aesthetics and functional beauty in every piece.'
-    },
-    {
-      id: 3,
-      name: 'Emma Rodriguez',
-      role: 'Sustainability Director',
-      image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
-      bio: 'Emma ensures all our products meet the highest standards of environmental responsibility and ethical sourcing.'
+      name: 'Mr Sibusiso Gift Mthombeni',
+      initials: 'SM',
+      role: 'Operations Manager',
+      bio: 'Lethukuthula’s uncle, who joined him to help build Studio 424 from the ground up.'
     }
   ];
 
@@ -56,7 +46,7 @@ const AboutPage = () => {
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">About Studio 424</h1>
           <p className="text-xl opacity-90 max-w-2xl mx-auto">
-            Crafting premium furniture for discerning homeowners since 2008
+            Furniture for the homes of today, and the homes of tomorrow
           </p>
         </div>
       </div>
@@ -72,16 +62,32 @@ const AboutPage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <p className="text-lg text-gray-700 leading-relaxed mb-6">
-                Founded in 2008, Studio 424 began as a small workshop in Cape Town with a simple mission: 
-                to create furniture that combines exceptional craftsmanship with contemporary design.
+                Studio 424 began as a side project. Our founder, Mr Lethukuthula Zikhali, was
+                working full time as a software engineer, but he had always been fascinated by the
+                architecture of a home, and by what homes might look like as artificial
+                intelligence becomes part of everyday life.
               </p>
               <p className="text-lg text-gray-700 leading-relaxed mb-6">
-                Over the years, we've grown into South Africa's premier furniture retailer, serving customers 
-                across the country with our commitment to quality, sustainability, and design excellence.
+                Working in tech, he saw early that AI would change the world of work, and that
+                roles like his own could be among the first affected. So in 2024 he founded
+                424 Furniture, trading as Studio 424, and built it alongside his day job.
+              </p>
+              <p className="text-lg text-gray-700 leading-relaxed mb-6">
+                He didn&apos;t build it alone. He invited his uncle, Mr Sibusiso Gift Mthombeni,
+                to join him. At the time, Sibusiso was working as a security guard and earning
+                less than minimum wage. Studio 424 became a chance for both of them to build
+                something better, together, and it has been a family business ever since.
+              </p>
+              <p className="text-lg text-gray-700 leading-relaxed mb-6">
+                In 2026 Lethukuthula&apos;s foresight proved right: he was in the first group
+                retrenched at his company as it turned to AI. Rather than an ending, it became the
+                push to commit to Studio 424 full time.
               </p>
               <p className="text-lg text-gray-700 leading-relaxed">
-                Today, we continue to honor our founding principles while embracing innovation and 
-                environmental responsibility in everything we do.
+                Today, our mission is to furnish the homes of the future: pieces with the warmth
+                and timeless style of a classic home, ready for the smart, AI-connected home that
+                is on its way. We bring the two together carefully, so that technology serves the
+                home, never the other way round.
               </p>
             </div>
             <div className="relative">
@@ -91,11 +97,35 @@ const AboutPage = () => {
                 className="rounded-lg shadow-lg"
               />
               <div className="absolute -bottom-6 -right-6 bg-gold-500 text-ink p-6 rounded-lg shadow-lg">
-                <div className="text-3xl font-bold">15+</div>
-                <div className="text-sm">Years of Excellence</div>
+                <div className="text-sm">Est.</div>
+                <div className="text-3xl font-bold">2024</div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Meet the Team */}
+      <div className="container mx-auto px-4 pb-16">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Meet the Team</h2>
+          <div className="w-24 h-1 bg-gold-500 mx-auto mb-6"></div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {founders.map(person => (
+            <div key={person.name} className="bg-white rounded-lg shadow-lg p-8 text-center">
+              <div
+                aria-hidden="true"
+                className="w-24 h-24 mx-auto mb-5 rounded-full bg-ink ring-2 ring-gold-500 flex items-center justify-center text-3xl font-bold text-gold-500"
+              >
+                {person.initials}
+              </div>
+              <h3 className="text-xl font-bold text-gray-800 mb-1">{person.name}</h3>
+              <p className="text-gold-700 font-semibold mb-3">{person.role}</p>
+              <p className="text-gray-600 leading-relaxed">{person.bio}</p>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -123,33 +153,6 @@ const AboutPage = () => {
         </div>
       </div>
 
-      {/* Our Team */}
-      <div className="container mx-auto px-4 py-16">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Meet Our Team</h2>
-          <div className="w-24 h-1 bg-gold-500 mx-auto mb-6"></div>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {teamMembers.map(member => (
-            <div key={member.id} className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
-              <img 
-                src={member.image} 
-                alt={member.name}
-                className="w-full h-64 object-cover"
-              />
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-800 mb-1">{member.name}</h3>
-                <p className="text-gold-700 font-semibold mb-3">{member.role}</p>
-                <p className="text-gray-600 leading-relaxed">{member.bio}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Original About Component */}
-      <About />
     </div>
   );
 };
