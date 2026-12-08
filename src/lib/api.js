@@ -30,10 +30,14 @@ export async function storefront(query, variables = {}) {
 
 // Image URLs live in `custom.image_url` metafields while the store is on a trial (Shopify blocks
 // media uploads on trials). Real uploaded images (featuredImage / variant image) take precedence.
+//
+// `custom.photos` (JSON) lists the photos served from this site's /public folder, per colour:
+//   { "Ivory White": ["/products/bed-001/white.webp", …], "*": [photos shown for every colour] }
 const PRODUCT_FIELDS = `
   id handle title description tags
   featuredImage { url altText }
   imageUrl: metafield(namespace: "custom", key: "image_url") { value }
+  photos: metafield(namespace: "custom", key: "photos") { value }
   rating: metafield(namespace: "custom", key: "rating") { value }
   reviewCount: metafield(namespace: "custom", key: "review_count") { value }
   options { name optionValues { name } }
@@ -59,7 +63,26 @@ const toCents = (money) => (money?.amount != null ? Math.round(parseFloat(money.
 const numericId = (gid) => Number(String(gid).split('/').pop());
 const productGid = (id) => (String(id).startsWith('gid://') ? id : `gid://shopify/Product/${id}`);
 
+// Parses custom.photos, keeping only site paths ("/…") and https URLs.
+function parsePhotos(value) {
+  try {
+    const raw = JSON.parse(value || '{}');
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const ok = (u) =>
+      typeof u === 'string' && ((u.startsWith('/') && !u.startsWith('//')) || u.startsWith('https://'));
+    return Object.fromEntries(
+      Object.entries(raw).map(([k, list]) => [k, Array.isArray(list) ? list.filter(ok) : []]),
+    );
+  } catch {
+    return {};
+  }
+}
+
+const unique = (list) => [...new Set(list.filter(Boolean))];
+
 function mapProduct(p) {
+  const photos = parsePhotos(p.photos?.value);
+  const sharedPhotos = photos['*'] ?? [];
   const variants = (p.variants?.nodes ?? []).map((v) => {
     const opt = Object.fromEntries(v.selectedOptions.map((o) => [o.name, o.value]));
     return {
@@ -69,7 +92,7 @@ function mapProduct(p) {
       price: toCents(v.price),
       originalPrice: toCents(v.compareAtPrice),
       available: v.availableForSale,
-      image: v.image?.url || v.imageUrl?.value || null,
+      image: v.image?.url || v.imageUrl?.value || photos[opt[COLOR_OPTION]]?.[0] || null,
       hex: v.colorHex?.value || null,
     };
   });
@@ -78,7 +101,12 @@ function mapProduct(p) {
   const sizes = optionValues(SIZE_OPTION);
   const colors = optionValues(COLOR_OPTION).map((name) => {
     const v = variants.find((x) => x.color === name);
-    return { name, hex: v?.hex || '#cccccc', image: v?.image || null };
+    return {
+      name,
+      hex: v?.hex || '#cccccc',
+      image: v?.image || null,
+      images: unique([v?.image, ...(photos[name] ?? []), ...sharedPhotos]),
+    };
   });
 
   const sizePricing = Object.fromEntries(
@@ -91,7 +119,7 @@ function mapProduct(p) {
   const first = variants[0];
   const collectionNodes = p.collections?.nodes ?? [];
   const collectionTitles = new Set(collectionNodes.map((c) => c.title));
-  const image = p.featuredImage?.url || p.imageUrl?.value || colors[0]?.image || '';
+  const image = p.featuredImage?.url || p.imageUrl?.value || colors[0]?.image || sharedPhotos[0] || '';
 
   return {
     id: numericId(p.id),
@@ -102,6 +130,7 @@ function mapProduct(p) {
     price: first?.price ?? 0,
     originalPrice: first?.originalPrice ?? undefined,
     image,
+    images: unique([image, ...Object.values(photos).flat()]),
     rating: p.rating?.value != null ? Number(p.rating.value) : undefined,
     reviews: p.reviewCount?.value != null ? Number(p.reviewCount.value) : undefined,
     // Badge ("New", "Sale", …) is any tag that isn't a collection name.
@@ -122,7 +151,7 @@ export async function getProducts(params = {}) {
   do {
     const data = await storefront(
       `query Products($after: String, $query: String) {
-        products(first: 100, after: $after, query: $query) {
+        products(first: 100, after: $after, query: $query, sortKey: CREATED_AT, reverse: true) {
           nodes { ${PRODUCT_FIELDS} }
           pageInfo { hasNextPage endCursor }
         }

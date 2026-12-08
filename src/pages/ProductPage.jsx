@@ -117,12 +117,14 @@ const ProductPage = ({ products, onAddToCart }) => {
     }
   };
 
-  // Create product images - use selected color image if available
+  // The selected colour's photos first, then the product's main photo; no repeats.
   const productImages = [
-    selectedColor?.image || product.image,
-    product.image,
-    product.image
-  ];
+    ...new Set(
+      [...(selectedColor?.images ?? []), selectedColor?.image, product.image, ...(product.images ?? [])]
+        .filter(Boolean)
+    ),
+  ].slice(0, 8);
+  const mainImage = productImages[selectedImage] ?? productImages[0];
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
@@ -144,14 +146,15 @@ const ProductPage = ({ products, onAddToCart }) => {
             {/* Main Image */}
             <div className="aspect-square bg-white rounded-lg overflow-hidden shadow-lg">
               <img
-                src={productImages[selectedImage]}
+                src={mainImage}
                 alt={product.name}
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
               />
             </div>
             
             {/* Thumbnail Images */}
-            <div className="flex space-x-4">
+            {productImages.length > 1 && (
+            <div className="flex flex-wrap gap-4">
               {productImages.map((image, index) => (
                 <button
                   key={index}
@@ -168,6 +171,7 @@ const ProductPage = ({ products, onAddToCart }) => {
                 </button>
               ))}
             </div>
+            )}
           </div>
 
           {/* Product Details */}
