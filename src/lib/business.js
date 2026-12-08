@@ -46,10 +46,11 @@ export const business = {
 // Keep these in line with Shopify's shipping rates and the Refund policy in Shopify Admin.
 export const policies = {
   freeDeliveryThreshold: 'R5,000',
-  deliveryShort: 'Free delivery in Mbazwana & on orders over R5,000',
+  deliveryShort: 'Free delivery in Mbazwana & on KZN orders over R5,000',
   delivery:
-    'Yes. Delivery is free in and around Mbazwana, and free everywhere else on orders over R5,000. ' +
-    'For smaller orders outside the Mbazwana area, the delivery fee is shown at checkout.',
+    'Yes. Delivery is free in and around Mbazwana, and free anywhere in KwaZulu-Natal on orders over R5,000. ' +
+    'For smaller KZN orders, and for all orders outside KZN, the delivery fee is shown at checkout ' +
+    'before you pay.',
   returnsShort: '30-day return policy',
   returns:
     'We offer a 30-day return policy for all items in original condition. ' +

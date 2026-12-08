@@ -11,7 +11,7 @@ const Features = () => {
     {
       icon: 'fas fa-truck',
       title: 'Free Delivery',
-      description: `In Mbazwana & on orders over ${policies.freeDeliveryThreshold}`
+      description: `In Mbazwana & on KZN orders over ${policies.freeDeliveryThreshold}`
     },
     {
       icon: 'fas fa-shield-alt',
